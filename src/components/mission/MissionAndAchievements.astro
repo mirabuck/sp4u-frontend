@@ -1,0 +1,263 @@
+---
+import { mission } from '../../content/mission/mission.js';
+---
+
+<section class="mission-and-achievements">
+  <!-- Mission Statement Section -->
+  <div class="mission-section">
+    <div class="container">
+      <p class="mission-statement">{mission.statement}</p>
+    </div>
+  </div>
+
+  <!-- Achievements Section -->
+  <div class="achievements-section">
+    <div class="heart-plane-overlay"></div>
+    <div class="container">
+      <h2 class="section-title">WHAT WE HAVE ACHIEVED SO FAR</h2>
+      
+      <div class="achievements-grid">
+        <div class="achievement-item">
+          <div class="icon">
+            <img src="/assets/decorative/icon-airplane.svg" alt="" aria-hidden="true" />
+          </div>
+          <div class="stat">520+ people</div>
+          <div class="description">flown to<br>long-term destinations</div>
+        </div>
+        
+        <div class="achievement-item">
+          <div class="icon">
+            <img src="/assets/decorative/icon-star-circle.svg" alt="" aria-hidden="true" />
+          </div>
+          <div class="stat">11,500+ people</div>
+          <div class="description">provided<br>transit to the EU</div>
+        </div>
+        
+        <div class="achievement-item">
+          <div class="icon">
+            <img src="/assets/decorative/icon-hat.svg" alt="" aria-hidden="true" />
+          </div>
+          <div class="stat">37,646+ kg</div>
+          <div class="description">of vital<br>winter aid delivered</div>
+        </div>
+        
+        <div class="achievement-item">
+          <div class="icon">
+            <img src="/assets/decorative/hearts/heart-with-hands.svg" alt="" aria-hidden="true" />
+          </div>
+          <div class="stat">125+ veterans</div>
+          <div class="description">supported globally</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mission-and-achievements {
+    width: 100%;
+  }
+
+  /* Mission Statement Section */
+  .mission-section {
+    background-color: #f8f9fa;
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  .mission-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .mission-statement {
+    font-size: 2.2rem;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    margin: 0 auto;
+    max-width: 900px;
+    font-weight: 400;
+    font-family: var(--font-primary);
+  }
+
+  /* Achievements Section */
+  .achievements-section {
+    background-color: var(--color-ukraine-blue);
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  
+  .heart-plane-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50px;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 200px;
+    background-image: url('/assets/brand/brand-heart-plane.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.15;
+    z-index: 1;
+  }
+  
+  .achievements-section .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: white;
+    font-family: var(--font-primary);
+  }
+  
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .achievement-item {
+    text-align: center;
+  }
+  
+  .icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .icon img {
+    width: 100%;
+    height: 100%;
+    filter: brightness(0) saturate(100%) invert(85%) sepia(58%) saturate(2476%) hue-rotate(21deg) brightness(104%) contrast(97%);
+  }
+  
+  .stat {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--color-ukraine-yellow);
+    font-family: var(--font-primary);
+  }
+  
+  .description {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    font-family: var(--font-primary);
+    color: white;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .mission-statement {
+      font-size: 1.8rem;
+    }
+
+    .achievements-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+    
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+    }
+
+    .heart-plane-overlay {
+      left: 20px;
+      width: 250px;
+      height: 150px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .mission-section {
+      padding: 60px 20px;
+    }
+
+    .mission-statement {
+      font-size: 1.5rem;
+    }
+
+    .achievements-section {
+      padding: 60px 20px;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+    }
+    
+    .achievements-grid {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+    
+    .icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 15px;
+    }
+    
+    .stat {
+      font-size: 1.6rem;
+    }
+    
+    .description {
+      font-size: 1rem;
+    }
+
+    .heart-plane-overlay {
+      display: none;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .mission-statement {
+      font-size: 1.3rem;
+      padding: 0 10px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+    }
+
+    .stat {
+      font-size: 1.4rem;
+    }
+  }
+
+  /* Dark theme adjustments */
+  [data-theme="dark"] .mission-section {
+    background-color: var(--color-white);
+  }
+
+  [data-theme="dark"] .mission-statement {
+    color: var(--color-text-primary);
+  }
+
+  [data-theme="dark"] .achievements-section {
+    background-color: var(--color-ukraine-blue);
+  }
+
+  [data-theme="dark"] .stat {
+    color: var(--color-ukraine-yellow);
+  }
+</style>

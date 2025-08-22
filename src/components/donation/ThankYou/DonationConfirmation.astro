@@ -1,0 +1,574 @@
+---
+/**
+ * DonationConfirmation Component
+ * 
+ * PURPOSE:
+ * - Display confirmation message after successful donation
+ * - Show donation details and impact
+ * - Provide next steps and engagement opportunities
+ * - Build trust through transparency
+ * 
+ * FEATURES TO IMPLEMENT:
+ * - Donation amount and type display
+ * - Impact visualization
+ * - Social sharing buttons
+ * - Email confirmation status
+ * - Next engagement steps (newsletter, volunteer, etc.)
+ * 
+ * CONSIDERATIONS:
+ * - Handle different donation types (money, miles, crypto)
+ * - Show appropriate impact metrics
+ * - Encourage continued engagement
+ * - Provide receipt/tax information
+ * - Mobile-responsive design
+ */
+
+interface Props {
+  donationType: 'money' | 'miles' | 'crypto';
+  amount?: number;
+  currency?: string;
+  milesAmount?: number;
+  program?: string;
+  transactionId?: string;
+  donorName?: string;
+  email?: string;
+}
+
+const { 
+  donationType = 'money',
+  amount,
+  currency = 'USD',
+  milesAmount,
+  program,
+  transactionId,
+  donorName,
+  email
+} = Astro.props;
+
+// Calculate impact based on donation type and amount
+const calculateImpact = (type: string, amt: number) => {
+  switch (type) {
+    case 'money':
+      return {
+        meals: Math.floor(amt / 5),
+        shelterDays: Math.floor(amt / 25),
+        medicalAid: Math.floor(amt / 50),
+        transportation: Math.floor(amt / 100)
+      };
+    case 'miles':
+      return {
+        flights: Math.floor(amt / 25000),
+        people: Math.floor(amt / 25000),
+        countries: Math.min(Math.floor(amt / 50000), 10)
+      };
+    case 'crypto':
+      return {
+        families: Math.floor(amt / 500),
+        emergencyKits: Math.floor(amt / 100),
+        safePassages: Math.floor(amt / 1000)
+      };
+    default:
+      return {};
+  }
+};
+
+const impact = amount ? calculateImpact(donationType, amount) : 
+               milesAmount ? calculateImpact('miles', milesAmount) : {};
+
+const formatCurrency = (amt: number, curr: string) => {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: curr
+  }).format(amt);
+};
+
+const formatNumber = (num: number) => {
+  return new Intl.NumberFormat('en-US').format(num);
+};
+---
+
+<div class="donation-confirmation">
+  <!-- Success Header -->
+  <div class="confirmation-header">
+    <div class="success-icon">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" fill="#4CAF50"/>
+        <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Thank You for Your Generosity!</h1>
+    <p class="confirmation-subtitle">
+      Your donation will directly help Ukrainian refugees find safety and hope.
+    </p>
+  </div>
+
+  <!-- Donation Details -->
+  <div class="donation-details">
+    <h2>Donation Summary</h2>
+    
+    {donationType === 'money' && amount && (
+      <div class="detail-row">
+        <span class="label">Amount:</span>
+        <span class="value">{formatCurrency(amount, currency)}</span>
+      </div>
+    )}
+    
+    {donationType === 'miles' && milesAmount && (
+      <div class="detail-row">
+        <span class="label">Miles Donated:</span>
+        <span class="value">{formatNumber(milesAmount)} {program} miles</span>
+      </div>
+    )}
+    
+    {donationType === 'crypto' && amount && (
+      <div class="detail-row">
+        <span class="label">Crypto Donation:</span>
+        <span class="value">{amount} {currency}</span>
+      </div>
+    )}
+    
+    {transactionId && (
+      <div class="detail-row">
+        <span class="label">Transaction ID:</span>
+        <span class="value transaction-id">{transactionId}</span>
+      </div>
+    )}
+    
+    {donorName && (
+      <div class="detail-row">
+        <span class="label">Donor:</span>
+        <span class="value">{donorName}</span>
+      </div>
+    )}
+    
+    {email && (
+      <div class="detail-row">
+        <span class="label">Confirmation Email:</span>
+        <span class="value">{email}</span>
+      </div>
+    )}
+  </div>
+
+  <!-- Impact Visualization -->
+  {Object.keys(impact).length > 0 && (
+    <div class="impact-section">
+      <h2>Your Impact</h2>
+      <div class="impact-grid">
+        {donationType === 'money' && (
+          <>
+            {impact.meals > 0 && (
+              <div class="impact-item">
+                <span class="impact-number">{impact.meals}</span>
+                <span class="impact-label">Meals Provided</span>
+              </div>
+            )}
+            {impact.shelterDays > 0 && (
+              <div class="impact-item">
+                <span class="impact-number">{impact.shelterDays}</span>
+                <span class="impact-label">Days of Shelter</span>
+              </div>
+            )}
+            {impact.medicalAid > 0 && (
+              <div class="impact-item">
+                <span class="impact-number">{impact.medicalAid}</span>
+                <span class="impact-label">Medical Aid Packages</span>
+              </div>
+            )}
+          </>
+        )}
+        
+        {donationType === 'miles' && (
+          <>
+            {impact.flights > 0 && (
+              <div class="impact-item">
+                <span class="impact-number">{impact.flights}</span>
+                <span class="impact-label">Flight{impact.flights !== 1 ? 's' : ''} Enabled</span>
+              </div>
+            )}
+            {impact.people > 0 && (
+              <div class="impact-item">
+                <span class="impact-number">{impact.people}</span>
+                <span class="impact-label">People Helped</span>
+              </div>
+            )}
+          </>
+        )}
+        
+        {donationType === 'crypto' && (
+          <>
+            {impact.families > 0 && (
+              <div class="impact-item">
+                <span class="impact-number">{impact.families}</span>
+                <span class="impact-label">Families Supported</span>
+              </div>
+            )}
+            {impact.emergencyKits > 0 && (
+              <div class="impact-item">
+                <span class="impact-number">{impact.emergencyKits}</span>
+                <span class="impact-label">Emergency Kits</span>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  )}
+
+  <!-- Next Steps -->
+  <div class="next-steps">
+    <h2>What Happens Next?</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Confirmation Email</h3>
+          <p>You'll receive a detailed receipt within 24 hours for tax purposes.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Funds Deployment</h3>
+          <p>Your donation will be deployed within 48-72 hours to our field operations.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Impact Updates</h3>
+          <p>Receive monthly updates showing exactly how your donation helped refugees.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Engagement Opportunities -->
+  <div class="engagement-section">
+    <h2>Continue Making a Difference</h2>
+    <div class="engagement-options">
+      <a href="/newsletter" class="engagement-button">
+        📧 Get Impact Updates
+      </a>
+      <a href="/volunteer" class="engagement-button">
+        🤝 Volunteer With Us
+      </a>
+      <a href="/programs" class="engagement-button">
+        📋 Learn About Our Programs
+      </a>
+    </div>
+  </div>
+
+  <!-- Social Sharing -->
+  <div class="social-sharing">
+    <h3>Share Your Impact</h3>
+    <p>Help us reach more people by sharing your donation:</p>
+    <div class="share-buttons">
+      <!-- Social sharing buttons will be added via JavaScript -->
+      <button class="share-btn facebook" data-platform="facebook">
+        Share on Facebook
+      </button>
+      <button class="share-btn twitter" data-platform="twitter">
+        Share on Twitter
+      </button>
+      <button class="share-btn linkedin" data-platform="linkedin">
+        Share on LinkedIn
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .donation-confirmation {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  .confirmation-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .success-icon {
+    margin-bottom: 1rem;
+  }
+
+  .confirmation-header h1 {
+    color: var(--color-ukraine-blue);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .confirmation-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-dark-gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .donation-details {
+    background: var(--color-light-gray);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .donation-details h2 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .label {
+    font-weight: 600;
+    color: var(--color-dark-gray);
+  }
+
+  .value {
+    font-weight: 700;
+    color: var(--color-dark-blue);
+  }
+
+  .transaction-id {
+    font-family: monospace;
+    font-size: 0.9rem;
+  }
+
+  .impact-section {
+    margin-bottom: 3rem;
+  }
+
+  .impact-section h2 {
+    text-align: center;
+    color: var(--color-ukraine-blue);
+    margin-bottom: 2rem;
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .impact-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-digital-blue));
+    color: white;
+    border-radius: 12px;
+  }
+
+  .impact-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .impact-label {
+    font-size: 1rem;
+    opacity: 0.9;
+  }
+
+  .next-steps {
+    margin-bottom: 3rem;
+  }
+
+  .next-steps h2 {
+    text-align: center;
+    color: var(--color-dark-blue);
+    margin-bottom: 2rem;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .step-number {
+    background: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step-content h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-content p {
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+  }
+
+  .engagement-section {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .engagement-section h2 {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 2rem;
+  }
+
+  .engagement-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .engagement-button {
+    background: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .engagement-button:hover {
+    background: var(--color-dark-blue);
+    color: var(--color-ukraine-yellow);
+    transform: translateY(-2px);
+  }
+
+  .social-sharing {
+    text-align: center;
+    padding: 2rem;
+    background: var(--color-light-gray);
+    border-radius: 12px;
+  }
+
+  .social-sharing h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1rem;
+  }
+
+  .share-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .share-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .share-btn.facebook {
+    background: #1877f2;
+    color: white;
+  }
+
+  .share-btn.twitter {
+    background: #1da1f2;
+    color: white;
+  }
+
+  .share-btn.linkedin {
+    background: #0077b5;
+    color: white;
+  }
+
+  .share-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  @media (max-width: 768px) {
+    .donation-confirmation {
+      padding: 1rem;
+    }
+    
+    .confirmation-header h1 {
+      font-size: 2rem;
+    }
+    
+    .impact-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .engagement-options {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .share-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+<script>
+  // Social sharing functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    const shareButtons = document.querySelectorAll('.share-btn');
+    
+    shareButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        const platform = e.target.dataset.platform;
+        const url = encodeURIComponent(window.location.origin);
+        const text = encodeURIComponent('I just donated to Safe Passage 4 Ukraine to help Ukrainian refugees. Join me in making a difference!');
+        
+        let shareUrl = '';
+        
+        switch (platform) {
+          case 'facebook':
+            shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            break;
+          case 'twitter':
+            shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
+            break;
+          case 'linkedin':
+            shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+            break;
+        }
+        
+        if (shareUrl) {
+          window.open(shareUrl, '_blank', 'width=600,height=400');
+        }
+      });
+    });
+  });
+</script>

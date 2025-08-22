@@ -1,0 +1,29 @@
+---
+import MainLayout from './MainLayout.astro';
+import DonationForm from '../components/islands/react/DonationForm.jsx';
+interface Props { title: string; description: string; fundName: string; }
+const { title, description, fundName } = Astro.props;
+---
+<MainLayout title={title} description={description}>
+  <div class="fund-container container">
+    <div class="fund-content"><slot/></div>
+    <div class="fund-donation">
+      <h2>Support the {fundName}</h2>
+      <DonationForm client:load/>
+    </div>
+  </div>
+</MainLayout>
+<style>
+  .fund-container {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+  @media (max-width: 1024px) {
+    .fund-container { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .fund-container { padding-block: 1rem; }
+  }
+</style>

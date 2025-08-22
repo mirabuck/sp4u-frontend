@@ -1,0 +1,213 @@
+/**
+ * MilesForm Styles
+ * 
+ * PURPOSE:
+ * - Style the miles donation form with nonprofit-appropriate design
+ * - Ensure accessibility and mobile responsiveness
+ * - Create trust through professional appearance
+ * - Highlight impact visualization prominently
+ */
+
+.miles-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--color-white);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.miles-form__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.miles-form__header h2 {
+  color: var(--color-ukraine-blue);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.miles-form__header p {
+  color: var(--color-dark-gray);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.miles-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--color-dark-blue);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.75rem;
+  border: 2px solid var(--color-light-gray);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-ukraine-blue);
+  box-shadow: 0 0 0 3px rgba(0, 87, 183, 0.1);
+}
+
+.form-group small {
+  color: var(--color-medium-gray);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+/* Impact Preview Styles */
+.impact-preview {
+  background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-digital-blue));
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.impact-preview h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  text-align: center;
+}
+
+.impact-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.impact-stat .number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-ukraine-yellow);
+  display: block;
+}
+
+.impact-stat .label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+/* Submit Button */
+.miles-form__submit {
+  background: var(--color-ukraine-yellow);
+  color: var(--color-dark-blue);
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.miles-form__submit:hover:not(:disabled) {
+  background: var(--color-dark-blue);
+  color: var(--color-ukraine-yellow);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.miles-form__submit:disabled {
+  background: var(--color-light-gray);
+  color: var(--color-medium-gray);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Error Message */
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border-left: 4px solid #c33;
+  font-size: 0.9rem;
+}
+
+/* Disclaimer */
+.miles-form__disclaimer {
+  background: var(--color-light-gray);
+  padding: 1rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--color-ukraine-blue);
+}
+
+.miles-form__disclaimer p {
+  margin: 0;
+  color: var(--color-dark-gray);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .miles-form {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .miles-form__header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .impact-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .impact-stat .number {
+    font-size: 1.5rem;
+  }
+}
+
+/* Dark Theme Support */
+[data-theme="dark"] .miles-form {
+  background: var(--color-dark-blue);
+  color: var(--color-white);
+}
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+}
+
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus {
+  border-color: var(--color-ukraine-yellow);
+  box-shadow: 0 0 0 3px rgba(253, 214, 1, 0.1);
+}
+
+[data-theme="dark"] .miles-form__disclaimer {
+  background: rgba(255, 255, 255, 0.1);
+}

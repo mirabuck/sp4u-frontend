@@ -1,0 +1,65 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+// Import any necessary components or data here for need-help
+---
+
+<MainLayout 
+  title="need help | Safe Passage 4 Ukraine" 
+  description="Information regarding need help for Safe Passage 4 Ukraine.">
+  
+  <section class="hero-section need-help-hero">
+    <div class="container">
+      <h1>need help</h1>
+      <p class="hero-subtitle">Information and resources related to need help.</p>
+    </div>
+  </section>
+
+  <section class="content-section section-padding">
+    <div class="container">
+      <h2 class="page-section-title">need help Details</h2>
+      
+      <div class="placeholder-content" style="margin-top: 0;">
+        <p>
+          This page (need-help.astro) is a placeholder. 
+          Please replace or augment this section with the actual content for "need help".
+        </p>
+        <p>Provide clear instructions and criteria for individuals or families seeking assistance. Include contact methods, application forms (if any), and what kind of help is available. Manage expectations regarding response times and resource availability.</p><p><strong>ПОТРІБНА ДОПОМОГА:</strong> Надайте чіткі інструкції та критерії для осіб або сімей, які шукають допомоги. Включіть контактні методи, форми заяв (якщо є), та інформацію про доступну допомогу. Керуйте очікуваннями щодо часу відповіді та наявності ресурсів.</p>
+      </div>
+
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .need-help-hero h1 { 
+    color: var(--accent-blue); 
+    text-align: center; 
+  }
+  [data-theme="dark"] .need-help-hero h1 { 
+    color: var(--accent-yellow); 
+  }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    max-width: 800px;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+    text-align: center; 
+  }
+  .page-section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  /* Add any page-specific styles for need-help here if needed, 
+     otherwise, general styles from global.css will apply.
+     The .styled-form and related form styles are now only in contact/feedback templates.
+  */
+  .placeholder-content p {
+    margin-bottom: 1em;
+  }
+  .placeholder-content code {
+    background-color: var(--surface-medium);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: var(--font-monospace);
+  }
+</style>

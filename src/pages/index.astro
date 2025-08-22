@@ -1,0 +1,23 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import HeroSection from '../components/mission/HeroSection.astro';
+import MissionStatement from '../components/mission/About/MissionStatement.astro';
+import Achievements from '../components/mission/Impact/Achievements.astro';
+import DonationImpact from '../components/donation/DonationImpact/DonationImpact.astro';
+import Testimonials from '../components/mission/Impact/Testimonials.astro';
+import MediaShowcase from '../components/islands/svelte/cards/MediaShowcase.svelte';
+import DonationBanner from '../components/donation/DonationBanner.astro';
+---
+
+<MainLayout 
+  title="Safe Passage 4 Ukraine" 
+  description="Supporting Ukrainian refugees with safe passage and essential aid">
+  
+  <HeroSection />
+  <MissionStatement />
+  <Achievements />
+  <DonationImpact />
+  <Testimonials />
+  <MediaShowcase client:visible />
+  <DonationBanner />
+</MainLayout>

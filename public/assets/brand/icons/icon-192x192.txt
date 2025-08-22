@@ -1,0 +1,6 @@
+TODO: Create 192x192 PNG icon for PWA
+Requirements:
+- Size: 192x192 pixels
+- Format: PNG with transparency
+- Content: SP4U logo or simplified version suitable for small display
+- Colors: Use brand colors (#0057B7 for blue, #FFD700 for yellow)

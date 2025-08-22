@@ -1,0 +1,383 @@
+---
+export interface Props {
+  type?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'default' | 'error' | 'success';
+  placeholder?: string;
+  value?: string;
+  name?: string;
+  id?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
+  autocomplete?: string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
+  'data-testid'?: string;
+  class?: string;
+  label?: string;
+  helperText?: string;
+  errorMessage?: string;
+  icon?: string;
+  iconPosition?: 'left' | 'right';
+}
+
+const {
+  type = 'text',
+  size = 'md',
+  variant = 'default',
+  placeholder,
+  value,
+  name,
+  id,
+  required = false,
+  disabled = false,
+  readonly = false,
+  autocomplete,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
+  'data-testid': testId,
+  class: className = '',
+  label,
+  helperText,
+  errorMessage,
+  icon,
+  iconPosition = 'left',
+  ...rest
+} = Astro.props;
+
+const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+const helperId = helperText ? `${inputId}-helper` : undefined;
+const errorId = errorMessage ? `${inputId}-error` : undefined;
+const describedBy = [ariaDescribedBy, helperId, errorId].filter(Boolean).join(' ') || undefined;
+
+const baseClasses = 'input';
+const sizeClasses = `input--${size}`;
+const variantClasses = variant !== 'default' ? `input--${variant}` : '';
+const iconClasses = icon ? `input--with-icon input--icon-${iconPosition}` : '';
+const disabledClasses = disabled ? 'input--disabled' : '';
+
+const inputClasses = [
+  baseClasses,
+  sizeClasses,
+  variantClasses,
+  iconClasses,
+  disabledClasses,
+  className
+].filter(Boolean).join(' ');
+
+const wrapperClasses = 'input-wrapper';
+const hasError = variant === 'error' || errorMessage;
+const hasSuccess = variant === 'success';
+---
+
+<div class={`input-field ${hasError ? 'input-field--error' : ''} ${hasSuccess ? 'input-field--success' : ''}`}>
+  {label && (
+    <label for={inputId} class="input-label">
+      {label}
+      {required && <span class="input-required" aria-label="required">*</span>}
+    </label>
+  )}
+  
+  <div class={wrapperClasses}>
+    {icon && iconPosition === 'left' && (
+      <div class="input-icon input-icon--left">
+        <slot name="icon-left">
+          <span class={`icon icon-${icon}`}></span>
+        </slot>
+      </div>
+    )}
+    
+    <input
+      type={type}
+      class={inputClasses}
+      id={inputId}
+      name={name}
+      placeholder={placeholder}
+      value={value}
+      required={required}
+      disabled={disabled}
+      readonly={readonly}
+      autocomplete={autocomplete}
+      aria-label={ariaLabel}
+      aria-describedby={describedBy}
+      data-testid={testId}
+      {...rest}
+    />
+    
+    {icon && iconPosition === 'right' && (
+      <div class="input-icon input-icon--right">
+        <slot name="icon-right">
+          <span class={`icon icon-${icon}`}></span>
+        </slot>
+      </div>
+    )}
+  </div>
+  
+  {helperText && !errorMessage && (
+    <div id={helperId} class="input-helper">
+      {helperText}
+    </div>
+  )}
+  
+  {errorMessage && (
+    <div id={errorId} class="input-error" role="alert">
+      {errorMessage}
+    </div>
+  )}
+</div>
+
+<style>
+/* Input Field Container */
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  width: 100%;
+}
+
+/* Input Label */
+.input-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-1);
+  display: block;
+}
+
+.input-required {
+  color: var(--color-error);
+  margin-left: var(--spacing-1);
+}
+
+/* Input Wrapper */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Input Base Styles */
+.input {
+  width: 100%;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-input-text);
+  background-color: var(--color-input-bg);
+  border: var(--border-width-input) solid var(--color-input-border);
+  border-radius: var(--border-radius-input);
+  transition: var(--transition-input);
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: var(--color-input-placeholder);
+  opacity: 1;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-input-border-focus);
+  box-shadow: var(--shadow-focus-ukraine-blue);
+}
+
+.input:disabled,
+.input--disabled {
+  background-color: var(--color-light-gray);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.input:readonly {
+  background-color: var(--color-light-gray);
+  cursor: default;
+}
+
+/* Input Sizes */
+.input--sm {
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  min-height: 36px;
+}
+
+.input--md {
+  padding: var(--input-padding-y) var(--input-padding-x);
+  font-size: var(--font-size-base);
+  min-height: 44px;
+}
+
+.input--lg {
+  padding: var(--spacing-4) var(--spacing-5);
+  font-size: var(--font-size-lg);
+  min-height: 52px;
+}
+
+/* Input Variants */
+.input--error {
+  border-color: var(--color-error);
+  box-shadow: var(--shadow-focus-error);
+}
+
+.input--error:focus {
+  border-color: var(--color-error);
+  box-shadow: var(--shadow-focus-error);
+}
+
+.input--success {
+  border-color: var(--color-success);
+}
+
+.input--success:focus {
+  border-color: var(--color-success);
+  box-shadow: var(--shadow-focus-success);
+}
+
+/* Input with Icons */
+.input--with-icon.input--icon-left {
+  padding-left: var(--spacing-10);
+}
+
+.input--with-icon.input--icon-right {
+  padding-right: var(--spacing-10);
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-icon--left {
+  left: var(--spacing-3);
+}
+
+.input-icon--right {
+  right: var(--spacing-3);
+}
+
+.input-field--error .input-icon {
+  color: var(--color-error);
+}
+
+.input-field--success .input-icon {
+  color: var(--color-success);
+}
+
+/* Helper Text */
+.input-helper {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-1);
+}
+
+/* Error Message */
+.input-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  margin-top: var(--spacing-1);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.input-error::before {
+  content: '⚠';
+  font-size: var(--font-size-sm);
+}
+
+/* Icon styles */
+.icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .input--lg {
+    padding: var(--input-padding-y) var(--input-padding-x);
+    font-size: var(--font-size-base);
+    min-height: 48px;
+  }
+  
+  .input {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .input {
+    border-width: 2px;
+  }
+  
+  .input:focus {
+    border-width: 3px;
+  }
+  
+  .input--error {
+    border-width: 2px;
+  }
+  
+  .input--success {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .input {
+  background-color: var(--color-background-surface);
+  border-color: var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .input:disabled,
+[data-theme="dark"] .input--disabled {
+  background-color: var(--color-medium-gray);
+  color: var(--color-text-muted);
+}
+
+[data-theme="dark"] .input:readonly {
+  background-color: var(--color-medium-gray);
+}
+
+/* Focus states for better accessibility */
+.input:focus-visible {
+  outline: 2px solid var(--color-ukraine-blue);
+  outline-offset: 2px;
+}
+
+/* Custom input types */
+input[type="search"].input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="number"].input {
+  -moz-appearance: textfield;
+}
+
+input[type="number"].input::-webkit-outer-spin-button,
+input[type="number"].input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+</style>

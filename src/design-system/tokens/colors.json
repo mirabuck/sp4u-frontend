@@ -1,0 +1,79 @@
+{
+  "colors": {
+    "primary": {
+      "ukraine-blue": "#0057B7",
+      "ukraine-yellow": "#FFD700",
+      "dark-blue": "#041234",
+      "peace-pink": "#F0CCFF",
+      "digital-blue": "#0B23D6"
+    },
+    "neutral": {
+      "white": "#FFFFFF",
+      "light-gray": "#F8F9FA",
+      "medium-gray": "#CED4DA",
+      "dark-gray": "#343A40",
+      "black": "#000000"
+    },
+    "semantic": {
+      "success": "#28A745",
+      "warning": "#FFC107",
+      "error": "#DC3545",
+      "info": "#17A2B8"
+    },
+    "text": {
+      "primary": "#343A40",
+      "secondary": "#6C757D",
+      "muted": "#ADB5BD",
+      "inverse": "#FFFFFF"
+    },
+    "background": {
+      "body": "#FFFFFF",
+      "surface": "#F8F9FA",
+      "elevated": "#FFFFFF",
+      "overlay": "rgba(4, 18, 52, 0.8)"
+    },
+    "border": {
+      "light": "#DEE2E6",
+      "medium": "#CED4DA",
+      "dark": "#6C757D"
+    },
+    "gradients": {
+      "ukraine": "linear-gradient(135deg, #041234 0%, #0057B7 100%)",
+      "safe-passage": "linear-gradient(135deg, #FFD700 0%, #F0CCFF 100%)",
+      "hero": "linear-gradient(135deg, #0057B7 0%, #041234 100%)"
+    }
+  },
+  "darkTheme": {
+    "primary": {
+      "ukraine-blue": "#3399FF",
+      "ukraine-yellow": "#FFEB3B",
+      "dark-blue": "#F0F8FF",
+      "peace-pink": "#E91E63",
+      "digital-blue": "#FFD700"
+    },
+    "neutral": {
+      "white": "#0E162A",
+      "light-gray": "#2C3E50",
+      "medium-gray": "#34495E",
+      "dark-gray": "#ECF0F1",
+      "black": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#ECF0F1",
+      "secondary": "#BDC3C7",
+      "muted": "#7F8C8D",
+      "inverse": "#0E162A"
+    },
+    "background": {
+      "body": "#0E162A",
+      "surface": "#1F2B38",
+      "elevated": "#2C3E50",
+      "overlay": "rgba(240, 248, 255, 0.8)"
+    },
+    "border": {
+      "light": "#4A6278",
+      "medium": "#34495E",
+      "dark": "#2C3E50"
+    }
+  }
+}

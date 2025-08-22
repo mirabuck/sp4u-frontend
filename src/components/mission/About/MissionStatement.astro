@@ -1,0 +1,108 @@
+---
+import { mission } from '../../../content/mission/mission.js';
+// Ensure the image path is correct, e.g., public/images/bottom-heart-plane.svg
+const heartPlaneIconPath = "/assets/brand/brand-heart-plane.svg";
+---
+
+<section class="mission-statement-component">
+  <div class="container">
+    {mission.title && <h2 class="mission-title">{mission.title}</h2>}
+    {mission.statement && <p class="mission-text">{mission.statement}</p>}
+    
+    {/* Example: Display vision if available */}
+    {mission.vision && (
+      <div class="vision-container">
+        <h3>Our Vision</h3>
+        <p class="vision-text">{mission.vision}</p>
+      </div>
+    )}
+
+    <div class="heart-plane-icon">
+      <img src={heartPlaneIconPath} alt="" aria-hidden="true"> {/* Decorative image */}
+    </div>
+  </div>
+</section>
+
+<style>
+  .mission-statement-component {
+    background-color: var(--color-white);
+    padding: 60px 20px 100px; /* Adjusted padding */
+    position: relative;
+    text-align: center;
+  }
+  
+  .mission-statement-component .container { 
+    max-width: 800px; 
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mission-title {
+    font-size: clamp(1.8rem, 5vw, 2.2rem); /* Responsive font size */
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .mission-text { 
+    font-size: clamp(1.1rem, 3vw, 1.5rem); /* Responsive font size */
+    line-height: 1.6;
+    color: var(--color-dark-gray);
+    margin: 0 auto 2rem auto; 
+    max-width: 700px;
+    font-weight: 400;
+  }
+
+  .vision-container {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-light, #eee); /* Use variable with fallback */
+  }
+  .vision-container h3 {
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    color: var(--color-dark-blue);
+    margin-bottom: 0.75rem;
+  }
+  .vision-text { 
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.5;
+    color: var(--color-dark-gray);
+    font-style: italic;
+    margin: 0 auto;
+    max-width: 650px;
+  }
+  
+  .heart-plane-icon {
+    position: absolute;
+    bottom: -50px; /* Adjust based on icon size and desired overlap */
+    left: 50%;
+    transform: translateX(-50%); 
+    width: auto; 
+    z-index: 2;
+  }
+  
+  .heart-plane-icon img {
+    width: clamp(100px, 20vw, 150px); /* Responsive icon size */
+    height: auto;
+    opacity: 0.9; 
+  }
+  
+  /* Dark theme adjustments */
+  [data-theme="dark"] .mission-statement-component {
+    background-color: var(--color-white); /* Uses dark theme's --color-white (dark background) */
+  }
+  [data-theme="dark"] .mission-title {
+    color: var(--color-ukraine-yellow); /* Brighter title for dark theme */
+  }
+  [data-theme="dark"] .mission-text,
+  [data-theme="dark"] .vision-text {
+    color: var(--color-dark-gray); /* Uses dark theme's --color-dark-gray (light text) */
+  }
+  [data-theme="dark"] .vision-container h3 {
+    color: var(--color-ukraine-yellow);
+  }
+  [data-theme="dark"] .vision-container {
+    border-top-color: var(--border-light); /* Uses dark theme's --border-light */
+  }
+
+</style>

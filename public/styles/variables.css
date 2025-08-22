@@ -1,0 +1,46 @@
+:root {
+  /* Primary Colors from Style Guide */
+  --color-dark-blue: #041234;      /* Primary background color */
+  --color-ukraine-blue: #0057b7;   /* Primary brand color */
+  --color-ukraine-yellow: #fdd601; /* Primary accent, buttons */
+  --color-peace-pink: #f0ccff;     /* Secondary accent/highlights */
+  --color-white: #ffffff;          /* Text and neutral backgrounds */
+  --color-digital-blue: #0b23d6;   /* Secondary links, icons */
+  
+  /* Gradients */
+  --gradient-ukraine-blue: linear-gradient(
+    135deg,
+    #041234 0%,   /* Dark Blue */
+    #0057b7 100%  /* Ukraine Blue */
+  );
+  
+  --gradient-safe-passage: linear-gradient(
+    135deg,
+    #fdd601 0%,   /* Ukraine Yellow */
+    #f0ccff 100%  /* Peace Pink */
+  );
+  
+  /* Aliases for component compatibility */
+  --safe-ukraine-blue: var(--color-ukraine-blue);
+  --safe-ukraine-yellow: var(--color-ukraine-yellow);
+  --safe-dark-blue: var(--color-dark-blue);
+  --safe-peace-pink: var(--color-peace-pink);
+  
+  /* Additional variables */
+  --color-light-gray: #f8f9fa;
+  --color-dark-gray: #343a40;
+  --content-height: 80vh;
+  --z-index-fixed: 1000;
+  
+  /* Font families */
+  --font-primary: 'Montserrat', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
+  --font-cursive: 'Montserrat', cursive;
+}
+
+[data-theme="dark"] {
+  --color-white: #041234;
+  --color-light-gray: #333333;
+  --color-dark-gray: #f8f9fa;
+  --color-digital-blue: #FDD601;
+}

@@ -1,0 +1,116 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import StripeWrapper from '../components/islands/react/StripeWrapper.jsx';
+---
+
+<MainLayout 
+  title="Donate to Safe Passage 4 Ukraine" 
+  description="Support our mission to help Ukrainian refugees. Your donation provides safe passage, emergency aid, and ongoing support.">
+  
+  <section class="donate-page-container">
+    <div class="donate-header">
+      <h1>Support Our Mission</h1>
+      <p>Your generous contribution directly impacts the lives of those affected by the conflict in Ukraine. Choose your preferred way to give below.</p>
+    </div>
+
+    {/* The StripeWrapper component will render the DonationForm */}
+    <StripeWrapper client:load /> 
+    {/* client:load ensures Stripe.js loads ASAP for the donation form.
+        Consider client:idle or client:visible if the form is further down a long page. */}
+
+    <div class="donation-impact-info">
+      <h2>How Your Donation Helps</h2>
+      <ul>
+        <li><strong>$25</strong> can provide essential hygiene kits for a family.</li>
+        <li><strong>$50</strong> can contribute to emergency food supplies.</li>
+        <li><strong>$100</strong> can help with temporary shelter for an individual.</li>
+        <li><strong>$500</strong> can support the safe evacuation of a small family.</li>
+      </ul>
+      <p>
+        Safe Passage for Ukraine Inc is a 501(c)(3) registered non-profit organization. 
+        Donations are deductible to the full extent allowable under IRS regulations.
+      </p>
+      <p>
+        For more details on our financial transparency and impact, please see our <a href="/annual-reports">Annual Reports</a>.
+      </p>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .donate-page-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem 1.5rem;
+  }
+
+  .donate-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .donate-header h1 {
+    font-size: 2.5rem;
+    color: var(--color-ukraine-blue);
+    margin-bottom: 0.75rem;
+  }
+
+  .donate-header p {
+    font-size: 1.1rem;
+    color: var(--color-dark-gray);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .donation-impact-info {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background-color: var(--color-light-gray, #f8f9fa); /* Use CSS var with fallback */
+    border-radius: 8px;
+  }
+
+  .donation-impact-info h2 {
+    font-size: 1.8rem;
+    color: var(--color-dark-blue);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .donation-impact-info ul {
+    list-style: disc;
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .donation-impact-info li {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .donation-impact-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  .donation-impact-info a {
+    color: var(--color-ukraine-blue);
+    text-decoration: underline;
+  }
+  .donation-impact-info a:hover {
+    color: var(--color-ukraine-yellow);
+  }
+
+  /* Dark mode specific styles for this section if needed */
+  [data-theme="dark"] .donation-impact-info {
+    background-color: var(--color-light-gray); /* This will use the dark theme's --color-light-gray */
+  }
+  [data-theme="dark"] .donation-impact-info h2,
+  [data-theme="dark"] .donation-impact-info li,
+  [data-theme="dark"] .donation-impact-info p {
+    color: var(--color-dark-gray); /* This will use the dark theme's --color-dark-gray (light text) */
+  }
+  [data-theme="dark"] .donation-impact-info a {
+    color: var(--color-digital-blue); /* Use a link color suitable for dark theme */
+  }
+</style>

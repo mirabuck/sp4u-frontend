@@ -1,0 +1,66 @@
+{
+  "donationForm": {
+    "description": "Donate securely with card, ACH, Apple Pay, Google Pay and more — powered by Stripe.",
+    "cardDetailsLabel": "Card Details",
+    "processing": "Processing...",
+    "submitButton": "DONATE NOW"
+  },
+  "amountSelector": {
+    "label": "Select donation amount",
+    "currencySymbol": "$",
+    "other": "Other",
+    "customPlaceholder": "Enter amount",
+    "customAriaLabel": "Custom donation amount"
+  },
+  "successView": {
+    "title": "Thank You for Your Donation!",
+    "message": "Your {{frequency}} donation of {{amount}} has been processed successfully.",
+    "monthly": "monthly",
+    "oneTime": "one-time",
+    "transactionId": "Transaction ID",
+    "returnHome": "Return to Home",
+    "donateAgain": "Donate Again",
+    "receiptInfo": "A receipt has been sent to your email address.",
+    "taxInfo": "This donation is tax-deductible. Please keep this confirmation for your records."
+  },
+  "paymentMethods": {
+    "patron": {
+      "title": "Patron Payment",
+      "description": "Send your donation using the Patron payment system.",
+      "accountNumber": "Account Number",
+      "recipientName": "Recipient Name",
+      "purpose": "Payment Purpose",
+      "donationPurpose": "Donation to Safe Passage 4 Ukraine",
+      "qrCodeInfo": "You can also scan the QR code with your Patron app."
+    },
+    "monobank": {
+      "title": "Monobank Payment",
+      "description": "Send your donation using Monobank.",
+      "cardNumber": "Card Number",
+      "recipientName": "Recipient Name",
+      "qrCodeInfo": "You can also scan the QR code with your Monobank app."
+    },
+    "iban": {
+      "title": "Bank Transfer (IBAN)",
+      "description": "Send your donation via international bank transfer.",
+      "accountNumber": "IBAN",
+      "bankName": "Bank Name",
+      "swiftCode": "SWIFT Code",
+      "recipientName": "Recipient Name",
+      "purpose": "Payment Purpose",
+      "donationPurpose": "Donation to Safe Passage 4 Ukraine"
+    },
+    "crypto": {
+      "title": "Cryptocurrency Donation",
+      "description": "Send your donation using cryptocurrency.",
+      "copyAddress": "Copy Address",
+      "warning": "Please double-check the address before sending. Cryptocurrency transactions cannot be reversed."
+    },
+    "comingSoon": {
+      "title": "Coming Soon",
+      "description": "This payment method will be available soon.",
+      "useCard": "Please use the Card/Wallet option for now."
+    },
+    "contactInfo": "For questions about donations, please contact us at:"
+  }
+}

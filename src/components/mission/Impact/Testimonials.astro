@@ -1,0 +1,208 @@
+---
+---
+
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonial-content">
+      <div class="testimonial-photo">
+        <!-- Using a placeholder div with background color instead of an image -->
+        <div class="placeholder-image" aria-label="Photo of Yuliia & Maksym"></div>
+      </div>
+      <div class="testimonial-text">
+        <div class="quote-marks">"</div>
+        <blockquote>
+          I am immensely grateful for Isabella who helped us on behalf of Safe Passage 4 Ukraine. My son and I have successfully crossed the border.
+        </blockquote>
+        <div class="quote-marks closing">"</div>
+        <div class="testimonial-author">Yuliia & Maksym</div>
+      </div>
+    </div>
+    
+    <div class="navigation">
+      <button class="nav-button prev" aria-label="Previous testimonial">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="nav-button next" aria-label="Next testimonial">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    position: relative;
+    /* Using a background color as placeholder since we don't have the actual image */
+    background-color: var(--color-dark-blue);
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    min-height: 500px;
+  }
+  
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .testimonial-content {
+    display: flex;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .testimonial-photo {
+    flex: 0 0 250px;
+    margin-right: 50px;
+  }
+  
+  .placeholder-image {
+    width: 100%;
+    height: 300px;
+    background-color: var(--color-ukraine-blue);
+    border: 5px solid var(--color-white);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transform: rotate(-3deg);
+    border-radius: 8px;
+  }
+  
+  .testimonial-text {
+    flex: 1;
+    position: relative;
+  }
+  
+  .quote-marks {
+    font-size: 6rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+    color: var(--color-ukraine-yellow);
+    position: absolute;
+    top: -40px;
+    left: -20px;
+  }
+  
+  .quote-marks.closing {
+    top: auto;
+    left: auto;
+    bottom: 0;
+    right: 0;
+  }
+  
+  blockquote {
+    font-size: 1.8rem;
+    line-height: 1.4;
+    font-style: italic;
+    margin: 0 0 20px;
+    padding: 0;
+    font-family: var(--font-primary);
+  }
+  
+  .testimonial-author {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-ukraine-yellow);
+    font-family: var(--font-primary);
+  }
+  
+  .navigation {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+  }
+  
+  .nav-button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  
+  .nav-button:hover {
+    transform: scale(1.1);
+    background-color: var(--color-white);
+  }
+  
+  .nav-button svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  @media (max-width: 992px) {
+    .testimonial-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .testimonial-photo {
+      margin-right: 0;
+      margin-bottom: 30px;
+      max-width: 200px;
+    }
+    
+    .quote-marks {
+      position: static;
+      height: 40px;
+      display: block;
+      text-align: center;
+    }
+    
+    .quote-marks.closing {
+      position: static;
+      height: 40px;
+    }
+    
+    blockquote {
+      font-size: 1.5rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .testimonials {
+      padding: 80px 0;
+    }
+    
+    .navigation {
+      position: relative;
+      top: auto;
+      transform: none;
+      margin-top: 40px;
+      padding: 0;
+    }
+    
+    blockquote {
+      font-size: 1.3rem;
+    }
+    
+    .testimonial-author {
+      font-size: 1.3rem;
+    }
+  }
+</style>

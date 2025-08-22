@@ -1,0 +1,65 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+// Import any necessary components or data here for customer-portal
+---
+
+<MainLayout 
+  title="customer portal | Safe Passage 4 Ukraine" 
+  description="Information regarding customer portal for Safe Passage 4 Ukraine.">
+  
+  <section class="hero-section customer-portal-hero">
+    <div class="container">
+      <h1>customer portal</h1>
+      <p class="hero-subtitle">Information and resources related to customer portal.</p>
+    </div>
+  </section>
+
+  <section class="content-section section-padding">
+    <div class="container">
+      <h2 class="page-section-title">customer portal Details</h2>
+      
+      <div class="placeholder-content" style="margin-top: 0;">
+        <p>
+          This page (customer-portal.astro) is a placeholder. 
+          Please replace or augment this section with the actual content for "customer portal".
+        </p>
+        <p>This page explains how donors can manage their recurring donations made via Stripe. After their first successful recurring donation, Stripe typically sends an email with a link to manage their subscription. You can also set up a <a href="https://stripe.com/docs/billing/subscriptions/customer-portal" target="_blank" rel="noopener noreferrer">Stripe Customer Portal</a> and link to it here. This usually requires some backend setup to associate the logged-in user or email with their Stripe customer ID.</p><p>For now, you can state: "To manage your recurring donation, please refer to the email you received from Stripe after your first donation, or contact us at <a href="mailto:donate@sp4ukraine.org">donate@sp4ukraine.org</a> for assistance."</p>
+      </div>
+
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .customer-portal-hero h1 { 
+    color: var(--accent-blue); 
+    text-align: center; 
+  }
+  [data-theme="dark"] .customer-portal-hero h1 { 
+    color: var(--accent-yellow); 
+  }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    max-width: 800px;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+    text-align: center; 
+  }
+  .page-section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  /* Add any page-specific styles for customer-portal here if needed, 
+     otherwise, general styles from global.css will apply.
+     The .styled-form and related form styles are now only in contact/feedback templates.
+  */
+  .placeholder-content p {
+    margin-bottom: 1em;
+  }
+  .placeholder-content code {
+    background-color: var(--surface-medium);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: var(--font-monospace);
+  }
+</style>

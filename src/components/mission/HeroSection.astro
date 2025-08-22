@@ -1,0 +1,296 @@
+---
+import StripeWrapper from '../islands/react/StripeWrapper.jsx';
+
+// Background image configuration
+const heroImage = "/assets/images/homePage/page_1_image_2.jpeg"; // Main hero image
+const fallbackImage = "/assets/images/homePage/page_1_image_2.jpeg"; // Fallback image
+---
+
+<section class="hero-section">
+  <div class="hero-background">
+    <!-- Hero Background Image -->
+    <img
+      src={heroImage}
+      alt="Safe Passage 4 Ukraine - Supporting Ukrainian refugees"
+      class="hero-image"
+    >
+    
+    <!-- Video overlay for better text readability -->
+    <div class="video-overlay"></div>
+    
+    <!-- Content over video -->
+    <div class="hero-content">
+      <div class="location">Mariupol, Ukraine</div>
+      <div class="quote-container">
+        <h1 class="quote">We spent a month trapped in the basement of our bombed and destroyed home.</h1>
+      </div>
+      <button class="play-button" aria-label="Play video story">
+        <div class="play-icon"></div>
+      </button>
+    </div>
+  </div>
+  
+  <div class="donation-form-container">
+    <StripeWrapper client:only="react" />
+  </div>
+</section>
+
+<script>
+  import '../../utils/videoBackground.js';
+</script>
+
+<style>
+  .hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    max-height: 800px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+  
+  .hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    /* Fallback background color when video/images aren't available */
+    background-color: var(--color-dark-blue);
+  }
+  
+  .hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  
+  .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+    z-index: -1;
+  }
+  
+  .hero-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  
+  .location {
+    position: absolute;
+    top: 100px;
+    left: 120px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    z-index: 1;
+  }
+  
+  .quote-container {
+    position: absolute;
+    top: 50%;
+    left: 120px;
+    transform: translateY(-50%);
+    max-width: 600px;
+    z-index: 1;
+  }
+  
+  .quote {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    margin: 0;
+    font-family: var(--font-primary);
+  }
+  
+  .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-ukraine-yellow);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1;
+    transition: transform 0.3s ease;
+  }
+  
+  .play-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  
+  .play-icon {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 15px 0 15px 25px;
+    border-color: transparent transparent transparent var(--color-dark-blue);
+    margin-left: 5px;
+  }
+  
+  .donation-form-container {
+    position: absolute;
+    top: 50%;
+    right: 120px;
+    transform: translateY(-50%);
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1;
+  }
+  
+  @media (max-width: 1200px) {
+    .location {
+      left: 80px;
+    }
+    
+    .quote-container {
+      left: 80px;
+      max-width: 500px;
+    }
+    
+    .quote {
+      font-size: 2.2rem;
+    }
+    
+    .donation-form-container {
+      right: 80px;
+    }
+  }
+  
+  @media (max-width: 992px) {
+    .hero-section {
+      flex-direction: column;
+      justify-content: flex-start;
+      height: auto;
+      min-height: 100vh;
+      max-height: none;
+      padding: 100px 5% 50px;
+    }
+    
+    .location {
+      top: 120px;
+      left: 40px;
+    }
+    
+    .quote-container {
+      position: relative;
+      top: 0;
+      left: 0;
+      transform: none;
+      max-width: 100%;
+      margin: 150px auto 50px;
+      padding: 0 40px;
+    }
+    
+    .quote {
+      font-size: 2rem;
+      text-align: center;
+    }
+    
+    .donation-form-container {
+      position: relative;
+      top: 0;
+      right: 0;
+      transform: none;
+      margin: 0 auto 50px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .location {
+      top: 100px;
+      left: 20px;
+    }
+    
+    .quote-container {
+      margin: 120px auto 40px;
+      padding: 0 20px;
+    }
+    
+    .quote {
+      font-size: 1.8rem;
+    }
+    
+    .play-button {
+      width: 60px;
+      height: 60px;
+    }
+    
+    .play-icon {
+      border-width: 12px 0 12px 20px;
+    }
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    .hero-image {
+      /* Ensure image covers full area on mobile */
+      object-fit: cover;
+      object-position: center;
+    }
+    
+    .video-overlay {
+      /* Stronger overlay on mobile for better text readability */
+      background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0.5) 50%,
+        rgba(0, 0, 0, 0.7) 100%
+      );
+    }
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    .play-button {
+      transition: none;
+    }
+    
+    .play-button:hover {
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .video-overlay {
+      background: rgba(0, 0, 0, 0.8);
+    }
+    
+    .quote {
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    }
+  }
+</style>

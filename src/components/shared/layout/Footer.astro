@@ -1,0 +1,403 @@
+---
+// src/components/shared/layout/Footer.astro
+const currentYear = new Date().getFullYear();
+
+// SVG Icons (ensure these are correct for your project)
+const facebookIcon = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+  </svg>
+`;
+const instagramIcon = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+  </svg>
+`;
+const youtubeIcon = `
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+</svg>
+`;
+---
+<footer role="contentinfo" class="site-footer">
+  <div class="footer-newsletter-wrapper">
+    <div class="container newsletter-container">
+      <div class="newsletter-content">
+        <h2>JOIN OUR NEWSLETTER</h2>
+        <p>Stories from people we've helped, announcements and reports.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" id="newsletter-email" name="newsletter_email" placeholder="Your email" required />
+          <button type="submit" class="subscribe-button">SUBSCRIBE</button>
+        </form>
+        <div id="newsletter-message" class="newsletter-message"></div>
+        <p class="consent-text">
+          By clicking the 'Subscribe' button you consent to the collection and processing of personal data
+        </p>
+      </div>
+      <div class="social-media-icons">
+        <a href="https://facebook.com/safepassage4ukraine" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <Fragment set:html={facebookIcon} />
+        </a>
+        <a href="https://instagram.com/safepassage4ukraine" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <Fragment set:html={instagramIcon} />
+        </a>
+        <a href="https://youtube.com/channel/UCWZJ722j9Cpk3t027ag7r7A" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <Fragment set:html={youtubeIcon} />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-main-wrapper">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Safe Passage 4 Ukraine</h3>
+          <p>Safe Passage for Ukraine Inc is a 501(c)(3) registered non-profit organization.</p>
+          <p><strong>EIN 99-1180434</strong></p>
+          <p class="small-text">Donations and gifts are deductible to the full extent allowable under IRS regulations.</p>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Safe Passage 4 Ukraine</h3>
+          <p>Safe Passage for Ukraine (БО "БФ" Безпечний Прохід для України") is a registered non-profit organization in Ukraine.</p>
+          <p><strong>USREOU Code 44671307</strong></p>
+        </div>
+        
+        <div class="footer-column footer-nav-column">
+          <h3>Menu</h3>
+          <ul>
+            <li><a href="/about">Who we are</a></li>
+            <li><a href="/programs">What we do</a></li>
+            <li><a href="/store">Store</a></li>
+            <li><a href="/need-help">Need Help | Потрібна Допомога</a></li>
+            <li><a href="/annual-reports">Annual Reports</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column footer-contact-column">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><a href="mailto:info@sp4ukraine.org">info@sp4ukraine.org</a></li>
+            <li><a href="mailto:media@sp4ukraine.org">media@sp4ukraine.org</a></li>
+            <li><a href="mailto:donations@sp4ukraine.org">donations@sp4ukraine.org</a></li>
+            <li><a href="/feedback">Give us feedback</a></li>
+          </ul>
+          <h3 class="join-us-heading">Join Us</h3>
+          <ul>
+            <li><a href="/volunteer">Become a volunteer</a></li>
+            <li><a href="/partner">Become a partner</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© {currentYear} Safe Passage 4 Ukraine. All rights reserved.</p>
+        <nav class="footer-legal-links" aria-label="Legal links">
+          <a href="/privacy-policy">Privacy Policy</a> | <a href="/terms-and-conditions">Terms & Conditions</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Newsletter script (same as before)
+  const newsletterForm = document.getElementById('newsletter-form');
+  const newsletterEmailInput = document.getElementById('newsletter-email');
+  const newsletterMessageDiv = document.getElementById('newsletter-message');
+
+  if (newsletterForm && newsletterEmailInput && newsletterMessageDiv) {
+    newsletterForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = newsletterEmailInput.value;
+      newsletterMessageDiv.textContent = 'Subscribing...';
+      newsletterMessageDiv.style.color = '#ffffff'; // Default message color
+
+      try {
+        if (!email.includes('@') || email.length < 5) {
+            throw new Error("Please enter a valid email address.");
+        }
+        await new Promise(resolve => setTimeout(resolve, 1000)); 
+        newsletterMessageDiv.textContent = 'Thank you for subscribing!';
+        newsletterMessageDiv.style.color = '#fdd601'; // Yellow for success
+        newsletterEmailInput.value = '';
+      } catch (error) {
+        newsletterMessageDiv.textContent = `Error: ${error.message}`;
+        newsletterMessageDiv.style.color = '#ff6b6b'; // A generic error red
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-footer {
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+    line-height: 1.6;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container-max-width, 1200px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-padding-inline, 1rem);
+    padding-right: var(--container-padding-inline, 1rem);
+  }
+
+  /* Newsletter Section */
+  .footer-newsletter-wrapper {
+    background-color: #041234; /* Fixed: Dark Blue from palette */
+    color: #ffffff; /* Fixed: White text */
+    padding: 3rem 0;
+  }
+
+  .newsletter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .newsletter-content {
+    text-align: left;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .newsletter-content h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    color: #ffffff; /* Fixed: White */
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .newsletter-content p {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .newsletter-form input[type="email"] {
+    padding: 1rem 1.5rem;
+    border: 1px solid #34495e; /* Fixed: Darker gray for subtle border */
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #2c3e50; /* Fixed: Dark gray input background */
+    color: #ffffff; /* Fixed: White text in input */
+    flex-grow: 1;
+  }
+  .newsletter-form input[type="email"]::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .subscribe-button {
+    padding: 1rem 2rem;
+    background-color: #f0ccff; /* Fixed: Peace Pink */
+    color: #041234; /* Fixed: Dark Blue text for contrast */
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+  .subscribe-button:hover {
+    background-color: #e0b8ef; /* Slightly darker pink */
+    transform: translateY(-1px);
+  }
+
+  .newsletter-message {
+    font-size: 0.85em; 
+    margin-top: 0.5rem;
+    min-height: 1.2em;
+    text-align: left;
+  }
+
+  .consent-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.75rem;
+    max-width: 300px;
+    line-height: 1.4;
+  }
+
+  .social-media-icons {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .social-media-icons a {
+    color: #ffffff; /* Fixed: White */
+    transition: color 0.3s ease, transform 0.2s ease;
+  }
+  .social-media-icons a:hover {
+    color: #fdd601; /* Fixed: Ukraine Yellow */
+    transform: translateY(-2px);
+  }
+  .social-media-icons svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Main Footer Content Area */
+  .footer-main-wrapper {
+    background-color: #0b23d6; /* Fixed: Digital Blue */
+    color: #ffffff; /* Fixed: White text */
+    padding: 3rem 0 1.5rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--grid-gap, 2rem); /* Use your defined grid-gap or a fallback */
+    margin-bottom: 2rem;
+  }
+
+  .footer-column h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fdd601; /* Fixed: Ukraine Yellow */
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .footer-column p {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .footer-column p strong {
+    font-weight: 700;
+    color: #ffffff; /* Fixed: White */
+  }
+  .footer-column p.small-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-column li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-column a {
+    color: #ffffff; /* Fixed: White */
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+  .footer-column a:hover {
+    color: #fdd601; /* Fixed: Ukraine Yellow */
+    text-decoration: underline;
+  }
+  
+  .join-us-heading {
+    margin-top: 1.5rem;
+  }
+
+  /* Footer Bottom */
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .footer-bottom p {
+    margin: 0;
+  }
+  .footer-legal-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    margin-left: 0.5rem;
+  }
+  .footer-legal-links a:first-child {
+    margin-left: 0;
+  }
+  .footer-legal-links a:hover {
+    color: #fdd601; /* Fixed: Ukraine Yellow */
+    text-decoration: underline;
+  }
+
+  /* Responsive Adjustments */
+  @media (min-width: 768px) {
+    .newsletter-container {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .newsletter-content {
+      text-align: left;
+      max-width: none;
+      flex: 1;
+      margin-right: 2rem;
+    }
+    .newsletter-form {
+      flex-direction: row;
+      align-items: center;
+    }
+    .newsletter-form input[type="email"] {
+      min-width: 300px;
+    }
+    .social-media-icons {
+      margin-top: 0.75rem; /* Align with top of newsletter text */
+      align-self: flex-start;
+    }
+    .consent-text {
+        max-width: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+    .social-media-icons {
+      justify-content: center;
+    }
+    .newsletter-content {
+        text-align: center;
+    }
+    .newsletter-form input[type="email"],
+    .subscribe-button {
+        width: 100%;
+    }
+    .consent-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+  }
+  @media (max-width: 480px) {
+    .footer-newsletter-wrapper, .footer-main-wrapper {
+        padding-left: 1rem; /* Use explicit value or --container-padding-inline */
+        padding-right: 1rem;
+    }
+    .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .newsletter-content h2 {
+        font-size: 1.3rem;
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+---
+
+<section class="donation-banner">
+  <div class="container">
+    <div class="banner-content">
+      <h2>Help Us Make a Difference</h2>
+      <p>Your support enables us to continue providing critical assistance to Ukrainian refugees</p>
+      <a href="/donate" class="donate-button">Donate Now</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .donation-banner {
+    padding: 60px 0;
+    background-color: var(--color-ukraine-yellow);
+    color: var(--color-ukraine-blue);
+  }
+  
+  /* Using global container class */
+  
+  .banner-content {
+    text-align: center;
+  }
+  
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-family: var(--font-primary);
+    font-weight: 800;
+  }
+  
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: var(--font-primary);
+  }
+  
+  .donate-button {
+    display: inline-block;
+    background-color: var(--color-ukraine-blue);
+    color: var(--color-white);
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+  
+  .donate-button:hover {
+    background-color: var(--color-dark-blue);
+  }
+  
+  @media (max-width: 768px) {
+    .donation-banner {
+      padding: 40px 0;
+    }
+    
+    h2 {
+      font-size: 2rem;
+    }
+    
+    p {
+      font-size: 1rem;
+    }
+    
+    .donate-button {
+      padding: 12px 25px;
+      font-size: 1rem;
+    }
+  }
+</style>

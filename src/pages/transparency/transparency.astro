@@ -1,0 +1,393 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+// Placeholder data - replace with actual or dynamic data
+const financialData = {
+  totalRaised2025: "$[UPDATE AMOUNT]",
+  deployedToPrograms2025: "$[UPDATE AMOUNT]",
+  adminOverhead: "0%",
+  donorsThisYear: "[UPDATE NUMBER]",
+  programAllocation: [
+    { program: "Displaced Families Fund", percentage: "[UPDATE]%" },
+    { program: "Emergency Aid Fund", percentage: "[UPDATE]%" },
+    { program: "Frontline Heroes Fund", percentage: "[UPDATE]%" }
+  ]
+};
+
+const financialDocs = [
+  { year: "2024", reportUrl: "/documents/annual-report-2024.pdf", form990Url: "/documents/form-990-2024.pdf" },
+  { year: "2023", reportUrl: "/documents/annual-report-2023.pdf", form990Url: "/documents/form-990-2023.pdf" },
+  { year: "2022", reportUrl: "/documents/annual-report-2022.pdf", form990Url: null } // No 990 for first partial year perhaps
+];
+---
+
+<MainLayout 
+  title="Transparency & Accountability | Safe Passage 4 Ukraine" 
+  description="Discover Safe Passage 4 Ukraine's commitment to 100% financial transparency. View our financial reports, fund allocation, and accountability measures.">
+  
+  <section class="hero-section transparency-hero">
+    <div class="container">
+      <h1>Transparency & Accountability</h1>
+      <p class="hero-subtitle">We believe in complete openness about how your generous donations are utilized to make a life-changing impact in Ukraine.</p>
+    </div>
+  </section>
+
+  <section class="efficiency-promise-banner section-padding">
+    <div class="container">
+      <div class="efficiency-banner-content">
+        <div class="icon">💯</div>
+        <h2>Our 100% Donation Promise</h2>
+        <p>Safe Passage 4 Ukraine is a <strong>100% volunteer-run organization</strong>. We have no paid staff and cover all administrative costs through dedicated private contributions or volunteer efforts. This means <strong>every public donation goes directly to funding our aid programs</strong> and supporting those in need.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="financial-dashboard-section section-padding alternate-bg">
+    <div class="container">
+      <h2>Financial Overview (Year-to-Date [UPDATE YEAR])</h2>
+      <div class="dashboard-grid">
+        <div class="metric-card card">
+          <div class="metric-value">{financialData.totalRaised2025}</div>
+          <div class="metric-label">Total Raised</div>
+        </div>
+        <div class="metric-card card">
+          <div class="metric-value">{financialData.deployedToPrograms2025}</div>
+          <div class="metric-label">Deployed to Programs</div>
+        </div>
+        <div class="metric-card card highlight">
+          <div class="metric-value">{financialData.adminOverhead}</div>
+          <div class="metric-label">Administrative Overhead</div>
+        </div>
+        <div class="metric-card card">
+          <div class="metric-value">{financialData.donorsThisYear}</div>
+          <div class="metric-label">Donors Supported Us</div>
+        </div>
+      </div>
+
+      <div class="fund-allocation-chart">
+        <h3>How Donations Are Allocated</h3>
+        <p class="text-center" style="max-width:600px; margin-inline:auto; margin-bottom:1.5rem;">Funds are directed to our core programs based on current needs and donor intent where specified.</p>
+        <div class="allocation-bars">
+          {financialData.programAllocation.map(alloc => (
+            <div class="bar-item">
+              <div class="bar-label">{alloc.program} ({alloc.percentage})</div>
+              <div class="bar" style={`width: ${alloc.percentage}; background-color: ${
+                alloc.program.toLowerCase().includes('families') ? 'var(--accent-blue)' : 
+                alloc.program.toLowerCase().includes('aid') ? 'var(--accent-yellow)' : 
+                'var(--accent-pink)'};`}>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="chart-note text-center" style="font-size:0.9em; margin-top:1rem;">
+          Note: Percentages are illustrative and updated regularly based on operational needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="financial-documents-section section-padding">
+    <div class="container">
+      <h2>Financial Documents & Reports</h2>
+      <p class="section-intro">We provide access to our financial reports and tax filings to ensure full transparency. Placeholder links - update with actual document paths.</p>
+      <div class="documents-grid">
+        {financialDocs.map(doc => (
+          <div class="document-card card">
+            <h4>{doc.year} Reports</h4>
+            <ul>
+              <li><a href={doc.reportUrl} target="_blank" rel="noopener noreferrer">Annual Impact & Financial Report</a></li>
+              {doc.form990Url && <li><a href={doc.form990Url} target="_blank" rel="noopener noreferrer">IRS Form 990 (US)</a></li>}
+            </ul>
+          </div>
+        ))}
+        <div class="document-card card">
+          <h4>IRS Determination Letter (US)</h4>
+          <p><a href="/documents/irs-501c3-determination-letter.pdf" target="_blank" rel="noopener noreferrer">View 501(c)(3) Letter</a></p>
+        </div>
+        <div class="document-card card">
+          <h4>Audited Statements</h4>
+          <p>Independent financial audits are conducted periodically. Please <a href="/contact">contact us</a> for the latest statements if required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="accountability-framework section-padding alternate-bg">
+    <div class="container">
+      <h2>Our Accountability Framework</h2>
+      <p class="section-intro">We adhere to strict accountability measures to maintain trust and ensure ethical operations.</p>
+      <div class="measures-list">
+        <div class="measure-item">
+          <div class="measure-icon">📜</div>
+          <div class="measure-content">
+            <h4>Conflict of Interest Policy</h4>
+            <p>All board members and key volunteers are required to disclose any potential conflicts of interest and operate under a strict policy. <a href="/documents/conflict-of-interest-policy.pdf" target="_blank">View Policy</a>.</p>
+          </div>
+        </div>
+        <div class="measure-item">
+          <div class="measure-icon">🛡️</div>
+          <div class="measure-content">
+            <h4>Whistleblower Protection</h4>
+            <p>We provide secure and confidential channels for reporting any concerns about our operations or conduct. Reports are investigated thoroughly. <a href="/contact?subject=ConfidentialReport">Report a Concern</a>.</p>
+          </div>
+        </div>
+        <div class="measure-item">
+          <div class="measure-icon">⚖️</div>
+          <div class="measure-content">
+            <h4>Board Oversight & Governance</h4>
+            <p>Our Board of Directors provides regular oversight of all financial activities, program effectiveness, and strategic decisions, ensuring alignment with our mission and legal obligations.</p>
+          </div>
+        </div>
+        <div class="measure-item">
+          <div class="measure-icon">📸</div>
+          <div class="measure-content">
+            <h4>Impact Verification</h4>
+            <p>Aid deliveries and program outcomes are documented through photographs, recipient confirmations (where appropriate and safe), and internal reporting to verify the impact of donations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="external-ratings-section section-padding">
+    <div class="container">
+      <h2>External Ratings & Recognition</h2>
+      <p class="section-intro">We are committed to meeting the standards of external charity evaluators. (Ratings will be updated as they become available).</p>
+      <div class="ratings-grid">
+        <div class="rating-card card">
+          <img src="/assets/brand/logos/logo-charity-navigator.png" alt="Charity Navigator Logo" class="rating-logo" />
+          <p><strong>Status:</strong> [PENDING / Not Yet Rated / Link to Profile]</p>
+        </div>
+        <div class="rating-card card">
+          <img src="/assets/brand/logos/logo-guidestar.png" alt="GuideStar Logo" class="rating-logo" />
+          <p><strong>Seal of Transparency:</strong> [Platinum / Gold / etc. / Link to Profile]</p>
+        </div>
+        <!-- Add other relevant charity rating orgs if applicable -->
+      </div>
+    </div>
+  </section>
+
+  <section class="reporting-commitment section-padding alternate-bg">
+    <div class="container text-center">
+      <h2>Our Commitment to Regular Reporting</h2>
+      <p>We believe in keeping our donors and supporters informed. We provide regular updates on our activities, impact, and financial status through various channels:</p>
+      <ul class="reporting-channels">
+        <li>Monthly Impact Snapshots</li>
+        <li>Quarterly Financial Summaries</li>
+        <li>Comprehensive Annual Reports</li>
+        <li>Real-time Updates on Social Media for Urgent Needs & Successes</li>
+      </ul>
+      <a href="/news" class="button cta-button" style="margin-top: 2rem;">View Latest News & Reports</a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .transparency-hero h1 { color: var(--accent-blue); }
+  [data-theme="dark"] .transparency-hero h1 { color: var(--accent-yellow); }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    max-width: 800px;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+  }
+  .section-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+  }
+
+  .efficiency-promise-banner {
+    background-color: var(--accent-blue);
+    color: var(--color-white);
+    border-radius: 12px;
+    padding: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+  }
+  [data-theme="dark"] .efficiency-promise-banner {
+    background-color: var(--accent-yellow);
+    color: var(--color-dark-blue);
+  }
+  .efficiency-banner-content .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  .efficiency-banner-content h2 {
+    color: inherit; /* Inherit from parent for theme */
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    margin-bottom: 0.75rem;
+  }
+  .efficiency-banner-content p {
+    color: inherit; /* Inherit from parent for theme */
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 800px;
+    margin-inline: auto;
+  }
+  .efficiency-banner-content p strong {
+    color: inherit; /* Ensure strong tag also inherits */
+  }
+  [data-theme="dark"] .efficiency-banner-content p strong {
+     /* If you want strong to be a specific color in dark mode on yellow bg */
+    color: var(--color-ukraine-blue);
+  }
+
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .metric-card {
+    text-align: center;
+    padding: 1.5rem;
+  }
+  .metric-card.highlight {
+    background-color: var(--accent-pink); /* Or another highlight color */
+    color: var(--color-dark-blue); /* Ensure contrast */
+  }
+  [data-theme="dark"] .metric-card.highlight {
+    background-color: var(--accent-pink); /* Adjust for dark theme if needed */
+    color: var(--color-white);
+  }
+  .metric-card .metric-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent-blue);
+    margin-bottom: 0.25rem;
+  }
+  .metric-card.highlight .metric-value { color: inherit; }
+  [data-theme="dark"] .metric-card .metric-value {
+    color: var(--accent-yellow);
+  }
+  .metric-card .metric-label {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+  .metric-card.highlight .metric-label { color: inherit; }
+
+
+  .fund-allocation-chart h3 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .allocation-bars {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--surface-medium);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .bar-item {
+    margin-bottom: 0.75rem;
+  }
+  .bar-item:last-child { margin-bottom: 0; }
+  .bar-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+  }
+  .bar {
+    height: 25px;
+    border-radius: 4px;
+    transition: width 0.5s ease-in-out;
+    /* Background color set inline via style prop */
+  }
+
+  .documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .document-card h4 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+  }
+  .document-card ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .document-card li a {
+    display: block;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed var(--border-light);
+  }
+  .document-card li:last-child a {
+    border-bottom: none;
+  }
+
+  .measures-list {
+    display: grid;
+    gap: 2rem;
+  }
+  .measure-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    background-color: var(--surface-light);
+    padding: 1.5rem;
+    border-radius: 8px;
+  }
+  .measure-icon {
+    font-size: 2.5rem;
+    color: var(--accent-blue);
+    flex-shrink: 0;
+    margin-top: 0.25rem; /* Align with text better */
+  }
+  [data-theme="dark"] .measure-icon {
+    color: var(--accent-yellow);
+  }
+  .measure-content h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+  }
+  .measure-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+  .measure-content p a {
+    font-weight: 500;
+  }
+
+  .ratings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .rating-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+  .rating-logo {
+    max-height: 60px; /* Adjust as needed */
+    width: auto;
+    margin: 0 auto 1rem auto;
+    filter: grayscale(1); /* Optional: make logos grayscale */
+    opacity: 0.8;
+  }
+  .rating-card p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+
+  .reporting-channels {
+    list-style: disc;
+    max-width: 500px;
+    margin: 1.5rem auto 0;
+    text-align: left;
+    padding-left: 1.5rem;
+  }
+  .reporting-channels li {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+  .text-center { text-align: center; }
+</style>

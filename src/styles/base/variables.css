@@ -1,0 +1,108 @@
+:root {
+  /* Primary Colors from Style Guide */
+  --color-dark-blue: #041234;      /* Primary background color */
+  --color-dark-blue-rgb: 4, 18, 52; /* RGB for opacity */
+  --color-ukraine-blue: #0057b7;   /* Primary brand color */
+  --color-ukraine-blue-rgb: 0, 87, 183; /* RGB for opacity */
+  --color-ukraine-yellow: #fdd601; /* Primary accent, buttons */
+  --color-peace-pink: #f0ccff;     /* Secondary accent/highlights */
+  --color-white: #ffffff;          /* Text and neutral backgrounds */
+  --color-white-rgb: 255, 255, 255;
+  --color-digital-blue: #0b23d6;   /* Secondary links, icons */
+  
+  /* Gradients */
+  --gradient-ukraine-blue: linear-gradient(
+    135deg,
+    var(--color-dark-blue) 0%,  
+    var(--color-ukraine-blue) 100%
+  );
+  
+  --gradient-safe-passage: linear-gradient(
+    135deg,
+    var(--color-ukraine-yellow) 0%,   
+    var(--color-peace-pink) 100%  
+  );
+  
+  /* Aliases for component compatibility */
+  --safe-ukraine-blue: var(--color-ukraine-blue);
+  --safe-ukraine-yellow: var(--color-ukraine-yellow);
+  --safe-dark-blue: var(--color-dark-blue);
+  --safe-peace-pink: var(--color-peace-pink);
+  
+  /* Standard Semantic Colors */
+  --color-light-gray: #f8f9fa;
+  --color-medium-gray: #ced4da;
+  --color-dark-gray: #343a40;
+  --color-text-primary: var(--color-dark-gray);
+  --color-text-secondary: #555555;
+  --color-background-body: var(--color-white);
+  --color-border: var(--color-medium-gray);
+
+  /* Variables for new page styles */
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --surface-light: var(--color-light-gray);
+  --surface-medium: #e9ecef;
+  --surface-dark: var(--color-dark-gray); /* This will be light on dark theme */
+  --border-light: var(--color-border);
+  --accent-blue: var(--color-ukraine-blue);
+  --accent-yellow: var(--color-ukraine-yellow);
+  --accent-blue-dark: #00418a; /* Darker shade of Ukraine blue */
+  --accent-pink: var(--color-peace-pink);
+
+  /* Layout & UI */
+  --content-height: 80vh;
+  --header-height: 70px; /* Example, adjust as needed */
+  --footer-height: auto; /* Can be fixed if needed */
+  --container-max-width: 1200px;
+  --container-padding-inline: 1rem; /* Default padding for .container */
+  --grid-gap: 1.5rem; /* Default gap for .grid */
+
+  /* Z-indexes */
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+  
+  /* Font families */
+  --font-primary: 'Montserrat', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif; /* Or another font like 'Lora', serif */
+  --font-cursive: 'Dancing Script', cursive; /* Example, ensure this is loaded if used */
+  --font-monospace: 'Courier New', Courier, monospace;
+}
+
+[data-theme="dark"] {
+  --color-dark-blue: #f0f8ff; /* Light color for "dark blue" variable in dark mode if used as text */
+  --color-dark-blue-rgb: 240, 248, 255;
+  --color-ukraine-blue: #3399ff; /* Brighter blue for dark mode */
+  --color-ukraine-blue-rgb: 51, 153, 255;
+  --color-ukraine-yellow: #ffeb3b; /* Brighter yellow for dark mode */
+  --color-peace-pink: #e91e63;    /* Adjust pink for dark mode */
+  --color-white: #0e162a;         /* Dark background for "white" variable */
+  --color-white-rgb: 14, 22, 42;
+  --color-digital-blue: var(--color-ukraine-yellow); /* Digital blue becomes yellow */
+
+  /* Standard Semantic Colors - Dark Theme */
+  --color-light-gray: #2c3e50; /* Darker gray for light surfaces */
+  --color-medium-gray: #34495e;
+  --color-dark-gray: #ecf0f1;  /* Light text for "dark gray" variable */
+  --color-text-primary: var(--color-dark-gray);
+  --color-text-secondary: #bdc3c7;
+  --color-background-body: var(--color-white); /* Uses the dark definition of --color-white */
+  --color-border: #4a6278; /* Darker border */
+
+  /* Variables for new page styles - Dark Theme */
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --surface-light: #1f2b38; 
+  --surface-medium: #2c3e50;
+  --surface-dark: var(--color-dark-gray); /* Light text on dark surfaces */
+  --border-light: var(--color-border);
+  --accent-blue: var(--color-ukraine-blue);
+  --accent-yellow: var(--color-ukraine-yellow);
+  --accent-blue-dark: #007bff; /* Brighter dark blue for dark mode */
+  --accent-pink: var(--color-peace-pink);
+}

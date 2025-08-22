@@ -1,0 +1,892 @@
+---
+/**
+ * Volunteer Page
+ * 
+ * PURPOSE:
+ * - Recruit and onboard volunteers
+ * - Showcase volunteer opportunities
+ * - Provide application and screening process
+ * - Highlight volunteer impact and stories
+ * 
+ * FEATURES:
+ * - Volunteer opportunity listings
+ * - Skills-based matching
+ * - Application form integration
+ * - Volunteer testimonials
+ * - Training and onboarding info
+ * - Time commitment options
+ */
+
+import MainLayout from '../../layouts/MainLayout.astro';
+import DonorTestimonials from '../../components/trust/DonorTestimonials.astro';
+
+const title = 'Volunteer with Safe Passage 4 Ukraine';
+const description = 'Join our global volunteer network helping Ukrainian refugees. Use your skills to make a direct impact through remote and on-site opportunities.';
+---
+
+<MainLayout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="volunteer-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Your Skills Can Save Lives</h1>
+        <p class="hero-subtitle">
+          Join our global network of 500+ volunteers using their talents to help Ukrainian refugees find safety, hope, and new beginnings.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Active Volunteers</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">15,000+</span>
+            <span class="stat-label">Hours Contributed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">25</span>
+            <span class="stat-label">Countries</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#opportunities" class="cta-button primary">Find Opportunities</a>
+          <a href="#application" class="cta-button secondary">Apply Now</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/assets/volunteer/hero-volunteers.jpg" alt="Volunteers helping Ukrainian refugees" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Volunteer -->
+  <section class="why-volunteer">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Volunteer with Us?</h2>
+        <p>Make a meaningful impact while developing skills and connecting with a global community.</p>
+      </div>
+      
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Direct Impact</h3>
+          <p>See the immediate results of your work as families find safety and rebuild their lives with your help.</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Global Community</h3>
+          <p>Connect with like-minded volunteers from around the world, building lasting friendships and networks.</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Skill Development</h3>
+          <p>Gain valuable experience in crisis response, project management, and cross-cultural communication.</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Flexible Commitment</h3>
+          <p>Choose opportunities that fit your schedule, from one-time projects to ongoing commitments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer Opportunities -->
+  <section class="opportunities" id="opportunities">
+    <div class="container">
+      <div class="section-header">
+        <h2>Volunteer Opportunities</h2>
+        <p>Find the perfect way to contribute your skills and make a difference.</p>
+      </div>
+      
+      <div class="opportunities-grid">
+        <!-- Remote Opportunities -->
+        <div class="opportunity-category">
+          <h3>🌐 Remote Opportunities</h3>
+          <div class="opportunity-list">
+            <div class="opportunity-card">
+              <div class="opportunity-header">
+                <h4>Translation Services</h4>
+                <span class="time-commitment">2-5 hours/week</span>
+              </div>
+              <p>Help translate critical documents and communications for Ukrainian refugees.</p>
+              <div class="skills-needed">
+                <span class="skill-tag">Ukrainian</span>
+                <span class="skill-tag">Russian</span>
+                <span class="skill-tag">Polish</span>
+                <span class="skill-tag">German</span>
+              </div>
+              <div class="opportunity-stats">
+                <span>📍 Remote</span>
+                <span>👥 15 volunteers needed</span>
+              </div>
+            </div>
+            
+            <div class="opportunity-card">
+              <div class="opportunity-header">
+                <h4>Digital Marketing</h4>
+                <span class="time-commitment">3-8 hours/week</span>
+              </div>
+              <p>Create content, manage social media, and help spread awareness about our mission.</p>
+              <div class="skills-needed">
+                <span class="skill-tag">Social Media</span>
+                <span class="skill-tag">Content Creation</span>
+                <span class="skill-tag">Graphic Design</span>
+              </div>
+              <div class="opportunity-stats">
+                <span>📍 Remote</span>
+                <span>👥 8 volunteers needed</span>
+              </div>
+            </div>
+            
+            <div class="opportunity-card">
+              <div class="opportunity-header">
+                <h4>Tech Support</h4>
+                <span class="time-commitment">5-10 hours/week</span>
+              </div>
+              <p>Maintain our website, develop tools, and provide technical infrastructure support.</p>
+              <div class="skills-needed">
+                <span class="skill-tag">Web Development</span>
+                <span class="skill-tag">Database</span>
+                <span class="skill-tag">DevOps</span>
+              </div>
+              <div class="opportunity-stats">
+                <span>📍 Remote</span>
+                <span>👥 5 volunteers needed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- On-Site Opportunities -->
+        <div class="opportunity-category">
+          <h3>🏢 On-Site Opportunities</h3>
+          <div class="opportunity-list">
+            <div class="opportunity-card">
+              <div class="opportunity-header">
+                <h4>Airport Assistance</h4>
+                <span class="time-commitment">4-6 hour shifts</span>
+              </div>
+              <p>Help refugees navigate airports, provide translation, and ensure safe connections.</p>
+              <div class="skills-needed">
+                <span class="skill-tag">Multilingual</span>
+                <span class="skill-tag">Customer Service</span>
+                <span class="skill-tag">Crisis Support</span>
+              </div>
+              <div class="opportunity-stats">
+                <span>📍 Major airports</span>
+                <span>👥 20 volunteers needed</span>
+              </div>
+            </div>
+            
+            <div class="opportunity-card">
+              <div class="opportunity-header">
+                <h4>Logistics Coordination</h4>
+                <span class="time-commitment">Full/Part time</span>
+              </div>
+              <p>Coordinate transportation, accommodation, and supply distribution in key locations.</p>
+              <div class="skills-needed">
+                <span class="skill-tag">Project Management</span>
+                <span class="skill-tag">Logistics</span>
+                <span class="skill-tag">Leadership</span>
+              </div>
+              <div class="opportunity-stats">
+                <span>📍 Poland, Romania, Germany</span>
+                <span>👥 12 volunteers needed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialized Roles -->
+        <div class="opportunity-category">
+          <h3>🎯 Specialized Roles</h3>
+          <div class="opportunity-list">
+            <div class="opportunity-card">
+              <div class="opportunity-header">
+                <h4>Mental Health Support</h4>
+                <span class="time-commitment">10+ hours/week</span>
+              </div>
+              <p>Provide counseling and psychological support to refugees dealing with trauma.</p>
+              <div class="skills-needed">
+                <span class="skill-tag">Licensed Therapist</span>
+                <span class="skill-tag">Trauma Counseling</span>
+                <span class="skill-tag">Crisis Intervention</span>
+              </div>
+              <div class="opportunity-stats">
+                <span>📍 Remote & On-site</span>
+                <span>👥 6 volunteers needed</span>
+              </div>
+            </div>
+            
+            <div class="opportunity-card">
+              <div class="opportunity-header">
+                <h4>Legal Assistance</h4>
+                <span class="time-commitment">5-15 hours/week</span>
+              </div>
+              <p>Help refugees navigate immigration law, asylum processes, and legal documentation.</p>
+              <div class="skills-needed">
+                <span class="skill-tag">Immigration Law</span>
+                <span class="skill-tag">Legal Research</span>
+                <span class="skill-tag">Document Prep</span>
+              </div>
+              <div class="opportunity-stats">
+                <span>📍 Remote & On-site</span>
+                <span>👥 10 volunteers needed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer Application -->
+  <section class="application" id="application">
+    <div class="container">
+      <div class="application-content">
+        <div class="application-info">
+          <h2>Ready to Make a Difference?</h2>
+          <p>Join our volunteer network and start helping Ukrainian refugees today. Our simple application process gets you started quickly.</p>
+          
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Apply Online</h4>
+                <p>Complete our volunteer application with your skills and availability.</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Background Check</h4>
+                <p>We conduct a simple background check for all volunteers (free of charge).</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Training & Onboarding</h4>
+                <p>Attend our online orientation and role-specific training sessions.</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Start Volunteering</h4>
+                <p>Begin your volunteer work with full support from our team.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="application-form">
+          <form class="volunteer-form" action="/api/volunteer-application" method="POST">
+            <h3>Volunteer Application</h3>
+            
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" required>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="location">Location (City, Country) *</label>
+              <input type="text" id="location" name="location" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="skills">Skills & Experience</label>
+              <textarea id="skills" name="skills" rows="3" placeholder="Tell us about your relevant skills, experience, and languages you speak..."></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="availability">Availability</label>
+              <select id="availability" name="availability" required>
+                <option value="">Select your availability</option>
+                <option value="1-5">1-5 hours per week</option>
+                <option value="5-10">5-10 hours per week</option>
+                <option value="10-20">10-20 hours per week</option>
+                <option value="20+">20+ hours per week</option>
+                <option value="flexible">Flexible/Project-based</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="interests">Areas of Interest</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="interests" value="translation">
+                  <span>Translation Services</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="interests" value="logistics">
+                  <span>Logistics & Coordination</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="interests" value="tech">
+                  <span>Technology & Web</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="interests" value="marketing">
+                  <span>Marketing & Communications</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="interests" value="legal">
+                  <span>Legal Assistance</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="interests" value="mental-health">
+                  <span>Mental Health Support</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="motivation">Why do you want to volunteer? *</label>
+              <textarea id="motivation" name="motivation" rows="4" required placeholder="Tell us what motivates you to help Ukrainian refugees..."></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="backgroundCheck" required>
+                <span>I consent to a background check as part of the volunteer screening process *</span>
+              </label>
+            </div>
+            
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="newsletter">
+                <span>I'd like to receive volunteer updates and impact reports</span>
+              </label>
+            </div>
+            
+            <button type="submit" class="submit-button">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer Testimonials -->
+  <section class="volunteer-testimonials">
+    <div class="container">
+      <h2>Hear from Our Volunteers</h2>
+      <!-- Reuse testimonials component but filter for volunteers -->
+      <div class="testimonials-preview">
+        <div class="testimonial-card">
+          <blockquote>
+            "Volunteering with Safe Passage 4 Ukraine has been the most meaningful work of my life. Helping families reunite and find safety gives me purpose every day."
+          </blockquote>
+          <cite>
+            <strong>Maria K.</strong> - Translation Volunteer, Chicago
+          </cite>
+        </div>
+        
+        <div class="testimonial-card">
+          <blockquote>
+            "As a developer, I never thought my coding skills could directly save lives. Building tools for refugee assistance has been incredibly rewarding."
+          </blockquote>
+          <cite>
+            <strong>David T.</strong> - Tech Volunteer, London
+          </cite>
+        </div>
+        
+        <div class="testimonial-card">
+          <blockquote>
+            "The training and support provided made me feel confident helping refugees navigate complex situations. The team is amazing."
+          </blockquote>
+          <cite>
+            <strong>Sarah J.</strong> - Airport Volunteer, Seattle
+          </cite>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Hero Section */
+  .volunteer-hero {
+    padding: 6rem 0 4rem;
+    background: linear-gradient(135deg, var(--color-ukraine-blue) 0%, var(--color-digital-blue) 100%);
+    color: white;
+  }
+
+  .volunteer-hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .cta-button {
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .cta-button.primary {
+    background: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+  }
+
+  .cta-button.secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Why Volunteer */
+  .why-volunteer {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1rem;
+  }
+
+  .section-header p {
+    font-size: 1.2rem;
+    color: var(--color-dark-gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .benefit-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 12px;
+    background: var(--color-light-gray);
+    transition: transform 0.3s ease;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .benefit-icon {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1rem;
+  }
+
+  .benefit-card h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .benefit-card p {
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+  }
+
+  /* Opportunities */
+  .opportunities {
+    padding: 6rem 0;
+    background: var(--color-light-gray);
+  }
+
+  .opportunities-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .opportunity-category h3 {
+    color: var(--color-ukraine-blue);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .opportunity-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .opportunity-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--color-ukraine-yellow);
+    transition: transform 0.3s ease;
+  }
+
+  .opportunity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .opportunity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .opportunity-header h4 {
+    color: var(--color-dark-blue);
+    font-size: 1.2rem;
+  }
+
+  .time-commitment {
+    background: var(--color-ukraine-blue);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .opportunity-card p {
+    color: var(--color-dark-gray);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .skills-needed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-tag {
+    background: var(--color-light-gray);
+    color: var(--color-dark-blue);
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .opportunity-stats {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-medium-gray);
+  }
+
+  /* Application */
+  .application {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .application-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .application-info h2 {
+    color: var(--color-ukraine-blue);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .application-info p {
+    color: var(--color-dark-gray);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    background: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step-content h4 {
+    color: var(--color-dark-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-content p {
+    color: var(--color-dark-gray);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Form Styles */
+  .volunteer-form {
+    background: var(--color-light-gray);
+    padding: 2rem;
+    border-radius: 12px;
+  }
+
+  .volunteer-form h3 {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-dark-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-ukraine-blue);
+  }
+
+  .checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: normal;
+    cursor: pointer;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: auto;
+  }
+
+  .submit-button {
+    background: var(--color-ukraine-blue);
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+
+  .submit-button:hover {
+    background: var(--color-dark-blue);
+    transform: translateY(-2px);
+  }
+
+  /* Volunteer Testimonials */
+  .volunteer-testimonials {
+    padding: 4rem 0;
+    background: var(--color-ukraine-blue);
+    color: white;
+    text-align: center;
+  }
+
+  .volunteer-testimonials h2 {
+    color: var(--color-ukraine-yellow);
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .testimonials-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .testimonial-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+  }
+
+  .testimonial-card blockquote {
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .testimonial-card cite {
+    font-style: normal;
+    opacity: 0.9;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .volunteer-hero .container {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .hero-content h1 {
+      font-size: 2rem;
+    }
+    
+    .hero-stats {
+      justify-content: center;
+    }
+    
+    .hero-cta {
+      justify-content: center;
+    }
+    
+    .application-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    
+    .opportunity-list {
+      grid-template-columns: 1fr;
+    }
+    
+    .benefits-grid {
+      grid-template-columns: 1fr

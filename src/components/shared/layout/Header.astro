@@ -1,0 +1,498 @@
+---
+// /Users/brandon/Sites/safe-passage-4-ukraine/src/components/shared/layout/Header.astro
+const logoPath = "/assets/brand/sp4u-logo-primary.png"; // Assuming this logo works on a light bg.
+// If your hero section is dark and header becomes transparent over it, you might need a white logo version.
+// For the target image, the header has its own light semi-transparent background.
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a href="/">
+          {/* The target logo (image 2, top left) is white/light. 
+              If your current logoPath is dark, you might need a different asset or CSS filter 
+              if the header background was fully transparent over a dark hero.
+              However, your CSS gives the header a light semi-transparent background, so a dark logo should be fine.
+              The logo in image 2, "SafePassage4Ukraine.org" is text-based and white.
+              Let's assume your image logo is appropriate for the light header background.
+          */}
+          <img src={logoPath} alt="Safe Passage 4 Ukraine" />
+        </a>
+      </div>
+      
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <ul>
+          {/* Conversion-optimized navigation structure */}
+          <li class="nav-item-with-dropdown">
+            <a href="/impact" class="nav-link">Our Impact</a>
+            <div class="nav-dropdown">
+              <a href="/impact" class="dropdown-item">Impact Dashboard</a>
+              <a href="/impact/stories" class="dropdown-item">Success Stories</a>
+              <a href="/transparency" class="dropdown-item">Where Your Money Goes</a>
+            </div>
+          </li>
+          <li class="nav-item-with-dropdown">
+            <a href="/programs" class="nav-link">How We Help</a>
+            <div class="nav-dropdown">
+              <a href="/programs/displaced-families" class="dropdown-item">Emergency Evacuations</a>
+              <a href="/programs/frontline-heroes" class="dropdown-item">Frontline Support</a>
+              <a href="/programs/emergency-aid" class="dropdown-item">Emergency Aid</a>
+              <a href="/programs" class="dropdown-item">All Programs</a>
+            </div>
+          </li>
+          <li class="nav-item-with-dropdown">
+            <a href="/about" class="nav-link">About</a>
+            <div class="nav-dropdown">
+              <a href="/about" class="dropdown-item">Our Mission</a>
+              <a href="/transparency/team" class="dropdown-item">Our Team</a>
+              <a href="/about/partners" class="dropdown-item">Partners</a>
+              <a href="/transparency/annual-reports" class="dropdown-item">Annual Reports</a>
+            </div>
+          </li>
+          <li><a href="/get-involved/need-help" class="lang-item">Need Help | Потрібна Допомога</a></li>
+        </ul>
+      </nav>
+      
+      <div class="donate-button-container">
+        <a href="/donate" class="donate-button header-donate-button">
+          <span class="donate-text">DONATE</span>
+          <span class="donate-impact">Help 1,247+ families</span>
+        </a>
+      </div>
+      
+      <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="main-navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* :root variables should ideally be in your global.css for project-wide use */
+  :root {
+    --header-height: 70px; /* Target image header might be slightly taller, adjust if needed */
+    --z-index-fixed: 1030;
+    
+    --color-white: #ffffff;
+    --color-dark-blue: #041234; /* Style guide Dark Blue */
+    --color-dark-blue-rgb: 4, 18, 52;
+    --color-ukraine-blue: #0057B7;
+    --color-ukraine-yellow: #fdd601; /* Style guide Ukraine Yellow */
+    
+    --space-xxs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+
+    --border-radius-sm: 4px;
+    --border-radius-md: 6px;
+
+    /* Ensure your --font-primary is set in global.css, e.g., 'Montserrat', sans-serif */
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Target header background is light, semi-transparent */
+    background-color: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(8px); /* Slightly more blur can look good */
+    -webkit-backdrop-filter: blur(8px);
+    z-index: var(--z-index-fixed);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Softer shadow */
+    height: var(--header-height);
+    font-family: var(--font-primary, 'Montserrat', sans-serif); /* Ensure font is applied */
+  }
+
+  .container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 var(--space-lg); 
+    height: 100%;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .logo {
+    flex-shrink: 0;
+  }
+
+  .logo img {
+    display: block;
+    /* The logo in target image 2 (top bar) is more like text "SafePassage4Ukraine.org"
+       If your logoPath is an image, adjust height. If it's text-based, style accordingly.
+       Assuming image logo for now.
+    */
+    height: calc(var(--header-height) - 25px); /* Adjust as needed for your logo's aspect ratio */
+    max-height: 45px; /* Max height for the logo image */
+    width: auto;
+    object-fit: contain;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+
+  .main-nav a {
+    color: var(--color-dark-blue); /* Text color for nav links on light header */
+    text-decoration: none;
+    font-weight: 600; /* Slightly bolder for nav links */
+    font-size: 0.95rem; /* Adjust as needed */
+    transition: color 0.3s ease, background-color 0.3s ease;
+    border-radius: var(--border-radius-sm);
+    -webkit-tap-highlight-color: transparent;
+    padding: var(--space-xs) var(--space-sm); /* Add padding directly to links for better hover area */
+  }
+
+  .main-nav a:hover,
+  .main-nav a:focus {
+    color: var(--color-ukraine-blue); /* Hover color */
+    /* background-color: rgba(0, 0, 0, 0.03); // Subtle hover background */
+    outline: none;
+  }
+
+  /* Dropdown Navigation Styles */
+  .nav-item-with-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-sm) 0;
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+  }
+
+  .nav-item-with-dropdown:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: var(--space-sm) var(--space-lg);
+    color: var(--color-dark-blue);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 0;
+  }
+
+  .dropdown-item:hover,
+  .dropdown-item:focus {
+    background-color: rgba(0, 87, 183, 0.08);
+    color: var(--color-ukraine-blue);
+    outline: none;
+  }
+
+  /* Mobile dropdown styles */
+  .main-nav.is-open .nav-dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background-color: rgba(248, 249, 250, 0.5);
+    margin: var(--space-xs) 0;
+    border-radius: var(--border-radius-sm);
+  }
+
+  .main-nav.is-open .dropdown-item {
+    padding: var(--space-sm) var(--space-xl);
+    font-size: 0.85rem;
+    color: var(--color-dark-blue);
+  }
+  
+  .main-nav.is-open {
+    display: block;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    background-color: var(--color-white); /* Solid white for open mobile menu */
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    padding: var(--space-sm) 0;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav.is-open ul {
+    flex-direction: column;
+  }
+
+  .main-nav.is-open ul li a {
+    display: block;
+    padding: var(--space-md) var(--space-lg);
+    text-align: center;
+    font-weight: 500; /* Slightly less bold for mobile items if desired */
+  }
+
+  .lang-item {
+    font-weight: 500; /* Normal weight for the bilingual link */
+    /* color: var(--color-medium-gray); /* If you want it slightly de-emphasized */
+  }
+  
+  .header-donate-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+    padding: var(--space-sm) var(--space-lg); /* Slightly larger padding for prominent CTA */
+    border-radius: var(--border-radius-md); /* Slightly more rounded */
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px; /* Subtle letter spacing */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    font-size: 0.9rem;
+    min-width: 120px;
+  }
+
+  .donate-text {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  .donate-impact {
+    font-size: 0.7rem;
+    font-weight: 500;
+    opacity: 0.8;
+    margin-top: 2px;
+    text-transform: none;
+    line-height: 1;
+  }
+
+  .header-donate-button:hover,
+  .header-donate-button:focus {
+    background-color: var(--color-dark-blue); /* Hover: dark blue bg */
+    color: var(--color-ukraine-yellow);      /* Hover: yellow text */
+    transform: translateY(-1px);
+    outline: none;
+  }
+
+  .header-donate-button:hover .donate-impact,
+  .header-donate-button:focus .donate-impact {
+    opacity: 1;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-sm);
+    margin-left: var(--space-xs);
+    z-index: calc(var(--z-index-fixed) + 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-dark-blue); /* Bars color on light header */
+    margin: 5px 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    border-radius: 1px;
+  }
+
+  .mobile-menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .mobile-menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+  .mobile-menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  @media (min-width: 992px) { /* Desktop Navigation */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      margin-left: auto; 
+      margin-right: var(--space-lg); /* Space between nav and donate button */
+      height: 100%;
+    }
+
+    .main-nav ul {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-sm); /* Gap between nav items */
+      height: 100%;
+    }
+
+    .main-nav ul li {
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .main-nav ul li a {
+      /* Padding already on 'a', ensure it fits well */
+      height: auto; 
+    }
+
+    .donate-button-container {
+      margin-left: 0; /* Removed margin-left as main-nav now has margin-right */
+    }
+    
+    .mobile-menu-toggle {
+      display: none;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .container {
+      padding: 0 var(--space-md);
+    }
+    .logo img {
+      max-height: 35px; /* Smaller logo on small screens */
+    }
+    .header-donate-button {
+      padding: calc(var(--space-xs) * 1.1) var(--space-md);
+      font-size: 0.85rem;
+      min-width: 100px;
+    }
+    
+    .donate-text {
+      font-size: 0.8rem;
+    }
+    
+    .donate-impact {
+      font-size: 0.65rem;
+    }
+    .mobile-menu-toggle {
+      margin-left: var(--space-xxs);
+      padding: var(--space-xs);
+    }
+    .main-nav ul { /* Reduce gap for very small screens if nav items are too many */
+        gap: var(--space-xs);
+    }
+    .main-nav a {
+        font-size: 0.9rem;
+        padding: var(--space-xs) calc(var(--space-sm) * 0.8);
+    }
+  }
+
+  /* Dark theme adjustments (if you keep a theme toggle) */
+  /* Your existing dark theme styles are generally good. Ensure they use the variables. */
+  [data-theme="dark"] .site-header {
+    background-color: rgba(var(--color-dark-blue-rgb), 0.95); 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  }
+  [data-theme="dark"] .main-nav.is-open {
+    background-color: var(--color-dark-blue);
+  }
+  [data-theme="dark"] .main-nav a {
+    color: var(--color-white);
+  }
+  [data-theme="dark"] .main-nav a:hover,
+  [data-theme="dark"] .main-nav a:focus {
+    color: var(--color-ukraine-yellow);
+    /* background-color: rgba(255, 255, 255, 0.07); */
+  }
+  [data-theme="dark"] .mobile-menu-toggle .bar {
+    background-color: var(--color-white);
+  }
+  /* Donate button in dark theme should still be prominent yellow */
+  [data-theme="dark"] .header-donate-button {
+    background-color: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue); 
+  }
+  [data-theme="dark"] .header-donate-button:hover,
+  [data-theme="dark"] .header-donate-button:focus {
+    background-color: var(--color-white); /* Or a lighter yellow */
+    color: var(--color-dark-blue);
+  }
+
+  /* Dark theme dropdown styles */
+  [data-theme="dark"] .nav-dropdown {
+    background-color: var(--color-dark-blue);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  [data-theme="dark"] .dropdown-item {
+    color: var(--color-white);
+  }
+
+  [data-theme="dark"] .dropdown-item:hover,
+  [data-theme="dark"] .dropdown-item:focus {
+    background-color: rgba(255, 215, 0, 0.15);
+    color: var(--color-ukraine-yellow);
+  }
+
+  [data-theme="dark"] .main-nav.is-open .nav-dropdown {
+    background-color: rgba(4, 18, 52, 0.8);
+  }
+</style>
+
+<script>
+  // Your existing script is fine.
+  document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const mainNav = document.querySelector('.main-nav'); 
+    
+    if (mobileMenuToggle && mainNav) {
+      mobileMenuToggle.addEventListener('click', () => {
+        const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true' || false;
+        
+        mobileMenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        mobileMenuToggle.classList.toggle('active'); 
+        mainNav.classList.toggle('is-open'); 
+
+        // Toggle body scroll
+        if (mainNav.classList.contains('is-open')) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    // Adjust body padding for fixed header
+    const header = document.querySelector('.site-header');
+    if (header && getComputedStyle(header).position === 'fixed') {
+      const setBodyPadding = () => {
+        const headerHeight = header.offsetHeight;
+        document.body.style.paddingTop = `${headerHeight}px`;
+      };
+      setBodyPadding(); // Initial call
+      // Update padding on resize if header height can change (e.g., due to font scaling or content changes)
+      // For simple fixed height header, this might not be strictly necessary but good for robustness
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(setBodyPadding, 100); // Debounce resize
+      });
+    }
+  });
+</script>

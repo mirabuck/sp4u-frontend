@@ -1,0 +1,65 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+// Import any necessary components or data here for store
+---
+
+<MainLayout 
+  title="store | Safe Passage 4 Ukraine" 
+  description="Information regarding store for Safe Passage 4 Ukraine.">
+  
+  <section class="hero-section store-hero">
+    <div class="container">
+      <h1>store</h1>
+      <p class="hero-subtitle">Information and resources related to store.</p>
+    </div>
+  </section>
+
+  <section class="content-section section-padding">
+    <div class="container">
+      <h2 class="page-section-title">store Details</h2>
+      
+      <div class="placeholder-content" style="margin-top: 0;">
+        <p>
+          This page (store.astro) is a placeholder. 
+          Please replace or augment this section with the actual content for "store".
+        </p>
+        <p>If you have merchandise, embed your e-commerce solution (e.g., Shopify Lite, Etsy) or list items with links to purchase. Provide details about shipping, returns, and how proceeds support your mission.</p>
+      </div>
+
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .store-hero h1 { 
+    color: var(--accent-blue); 
+    text-align: center; 
+  }
+  [data-theme="dark"] .store-hero h1 { 
+    color: var(--accent-yellow); 
+  }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    max-width: 800px;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+    text-align: center; 
+  }
+  .page-section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  /* Add any page-specific styles for store here if needed, 
+     otherwise, general styles from global.css will apply.
+     The .styled-form and related form styles are now only in contact/feedback templates.
+  */
+  .placeholder-content p {
+    margin-bottom: 1em;
+  }
+  .placeholder-content code {
+    background-color: var(--surface-medium);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: var(--font-monospace);
+  }
+</style>

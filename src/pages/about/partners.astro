@@ -1,0 +1,202 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+// Placeholder partner data - replace with actual data, possibly from a content file
+const implementationPartners = [
+  {
+    name: "[Ukrainian NGO Partner Name]",
+    description: "A key local partner in [Region, e.g., Kherson] helping with on-the-ground aid distribution, needs assessment, and last-mile logistics.",
+    logo: "/assets/brand/logos/logo-partner-temp.png",
+    website: "https://example-partner.org.ua"
+  },
+  {
+    name: "[International Logistics Partner]",
+    description: "Assists with international shipping of bulk aid, customs clearance, and warehousing solutions in Poland and Ukraine.",
+    logo: "/assets/brand/logos/logo-partner-temp.png",
+    website: "https://example-logistics.com"
+  },
+  // Add more implementation partners
+];
+
+const fundingPartners = [
+  {
+    name: "[Major Foundation Grantor]",
+    description: "Provided significant grant funding for our [Specific Program, e.g., Stoves for Kherson] initiative, enabling us to scale our impact.",
+    logo: "/assets/brand/logos/logo-partner-temp.png",
+    website: "https://example-foundation.org"
+  },
+  {
+    name: "[Corporate Sponsor Name]",
+    description: "A valued corporate partner providing financial support and employee engagement opportunities through matching gift programs.",
+    logo: "/assets/brand/logos/logo-partner-temp.png",
+    website: "https://example-corporation.com"
+  },
+  // Add more funding partners
+];
+
+const advocacyPartners = [
+  {
+    name: "[Human Rights Organization]",
+    description: "Collaborates on advocacy efforts to raise awareness about the humanitarian situation in Ukraine and the needs of displaced populations.",
+    logo: "/assets/brand/logos/logo-partner-temp.png",
+    website: "https://example-advocacy.org"
+  },
+  // Add more advocacy partners
+];
+---
+
+<MainLayout 
+  title="Our Partners | Safe Passage 4 Ukraine" 
+  description="Meet the trusted organizations, foundations, and corporate partners collaborating with Safe Passage 4 Ukraine to maximize our impact and support for Ukrainians.">
+  
+  <section class="hero-section partners-hero">
+    <div class="container">
+      <h1>Our Valued Partners</h1>
+      <p class="hero-subtitle">Collaboration is key to our success. We are grateful to work alongside a network of dedicated organizations to amplify our efforts and reach more people in need.</p>
+    </div>
+  </section>
+
+  <section class="partner-category-section section-padding">
+    <div class="container">
+      <h2>Implementation Partners</h2>
+      <p class="section-intro">These organizations are crucial for our on-the-ground operations, helping us deliver aid and services effectively within Ukraine and neighboring countries.</p>
+      <div class="partners-grid">
+        {implementationPartners.map(partner => (
+          <article class="partner-card card">
+            {partner.logo && <img src={partner.logo} alt={`${partner.name} logo`} class="partner-logo"/>}
+            <h3>{partner.name}</h3>
+            <p>{partner.description}</p>
+            {partner.website && <a href={partner.website} target="_blank" rel="noopener noreferrer" class="partner-website-link">Visit Website →</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-category-section section-padding alternate-bg">
+    <div class="container">
+      <h2>Funding & Corporate Partners</h2>
+      <p class="section-intro">Generous support from foundations, corporations, and grant-making bodies enables us to fund our vital programs and expand our reach.</p>
+      <div class="partners-grid">
+        {fundingPartners.map(partner => (
+          <article class="partner-card card">
+            {partner.logo && <img src={partner.logo} alt={`${partner.name} logo`} class="partner-logo"/>}
+            <h3>{partner.name}</h3>
+            <p>{partner.description}</p>
+            {partner.website && <a href={partner.website} target="_blank" rel="noopener noreferrer" class="partner-website-link">Visit Website →</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-category-section section-padding">
+    <div class="container">
+      <h2>Advocacy & Network Partners</h2>
+      <p class="section-intro">We collaborate with organizations that help us raise awareness, share information, and connect with broader networks to support Ukraine.</p>
+      <div class="partners-grid">
+        {advocacyPartners.map(partner => (
+          <article class="partner-card card">
+            {partner.logo && <img src={partner.logo} alt={`${partner.name} logo`} class="partner-logo"/>}
+            <h3>{partner.name}</h3>
+            <p>{partner.description}</p>
+            {partner.website && <a href={partner.website} target="_blank" rel="noopener noreferrer" class="partner-website-link">Visit Website →</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="become-a-partner-section section-padding alternate-bg">
+    <div class="container text-center">
+      <h2>Become a Partner</h2>
+      <p>If your organization shares our commitment to supporting Ukraine and believes in transparent, direct-impact aid, we would love to explore partnership opportunities.</p>
+      <p>We are looking for partners in areas such as:</p>
+      <ul class="partnership-areas">
+        <li>Logistics and supply chain solutions</li>
+        <li>In-kind donations of essential goods or services</li>
+        <li>Grant funding and corporate sponsorships</li>
+        <li>Matching gift programs</li>
+        <li>Joint advocacy and awareness campaigns</li>
+        <li>Pro bono professional services</li>
+      </ul>
+      <a href="mailto:partnerships@sp4ukraine.org" class="button cta-button" style="margin-top: 2rem; font-size: 1.1rem;">Contact Us About Partnership</a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .partners-hero h1 { color: var(--accent-blue); }
+  [data-theme="dark"] .partners-hero h1 { color: var(--accent-yellow); }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    max-width: 800px;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+  }
+  .section-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+  }
+  .text-center { text-align: center; }
+
+  .partner-category-section h2 {
+    text-align: center;
+    margin-bottom: 0.75rem; /* Reduced from global */
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .partner-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .partner-logo {
+    max-height: 80px; /* Adjust as needed */
+    max-width: 200px;
+    width: auto;
+    margin-bottom: 1.5rem;
+    /* filter: grayscale(1) opacity(0.7); Optional: for uniform look */
+    /* transition: filter 0.3s ease; */
+  }
+  /* .partner-card:hover .partner-logo {
+    filter: grayscale(0) opacity(1);
+  } */
+  .partner-card h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.4rem;
+  }
+  .partner-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex-grow: 1; /* Allows description to take space */
+    margin-bottom: 1.5rem;
+  }
+  .partner-website-link {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: auto; /* Pushes link to bottom */
+  }
+
+  .partnership-areas {
+    list-style: disc;
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    text-align: left;
+    padding-left: 1.5rem;
+  }
+  .partnership-areas li {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+  }
+</style>

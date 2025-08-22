@@ -1,0 +1,141 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import SuccessStories from '../../components/trust/SuccessStories.astro';
+import DonorTestimonials from '../../components/trust/DonorTestimonials.astro';
+---
+
+<MainLayout 
+  title="Success Stories - Safe Passage 4 Ukraine"
+  description="Read inspiring stories of families we've helped and the impact of your donations on Ukrainian refugees."
+>
+  <main class="success-stories-page">
+    <section class="hero-section">
+      <div class="container">
+        <h1>Success Stories</h1>
+        <p class="hero-description">
+          Every donation makes a difference. Read the inspiring stories of families we've helped 
+          find safety and hope during these challenging times.
+        </p>
+      </div>
+    </section>
+
+    <section class="stories-section">
+      <div class="container">
+        <SuccessStories />
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <div class="container">
+        <h2>What Our Donors Say</h2>
+        <DonorTestimonials />
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Help Us Write More Success Stories</h2>
+          <p>Your donation can help another family find safety and hope.</p>
+          <a href="/donate" class="cta-button">Donate Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>
+
+<style>
+  .success-stories-page {
+    padding-top: var(--header-height, 70px);
+  }
+
+  .hero-section {
+    background: linear-gradient(135deg, var(--color-ukraine-blue) 0%, var(--color-dark-blue) 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .hero-description {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+  }
+
+  .stories-section,
+  .testimonials-section {
+    padding: 4rem 0;
+  }
+
+  .testimonials-section {
+    background-color: var(--color-light-gray);
+  }
+
+  .testimonials-section h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-dark-blue);
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, var(--color-ukraine-yellow) 0%, #F0CCFF 100%);
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .cta-content h2 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1rem;
+  }
+
+  .cta-content p {
+    color: var(--color-dark-blue);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background-color: var(--color-dark-blue);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: transform 0.2s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero-section h1 {
+      font-size: 2rem;
+    }
+    
+    .hero-description {
+      font-size: 1rem;
+    }
+    
+    .stories-section,
+    .testimonials-section,
+    .cta-section {
+      padding: 2rem 0;
+    }
+  }
+</style>

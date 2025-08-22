@@ -1,0 +1,361 @@
+@import './variables.css';
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-body);
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth theme transitions */
+}
+
+img, picture, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-yellow);
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* Utilities */
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-main {
+  flex: 1;            
+  width: 100%;
+  padding-top: var(--header-height, 70px); /* Account for fixed header */
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max-width, 1200px);  
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline, 1rem);
+}
+
+.sr-only { /* Screen reader only */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+#skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--accent-yellow);
+  color: var(--color-dark-blue); /* Ensure high contrast */
+  padding: .75rem 1rem;
+  z-index: var(--z-index-tooltip); /* Highest z-index */
+  transform: translateY(-120%);
+  transition: transform .3s ease-in-out;
+  border-radius: 0 0 4px 4px;
+  font-weight: 600;
+}
+
+#skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: 1px solid transparent; /* For focus outline */
+  cursor: pointer;
+  font-size: 1.25rem;
+  z-index: var(--z-index-fixed);
+  background-color: rgba(0, 0, 0, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white); /* Default for light theme toggle on darkish background */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.theme-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+[data-theme="dark"] .theme-toggle {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-dark-gray); /* Light icon on dark theme */
+}
+[data-theme="dark"] .theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--text-primary); /* Ensure headings use theme color */
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3rem); }      /* Responsive heading sizes */
+h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+h3 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h4 { font-size: clamp(1.25rem, 3.5vw, 1.75rem); }
+h5 { font-size: clamp(1.1rem, 3vw, 1.5rem); }
+h6 { font-size: clamp(1rem, 2.5vw, 1.25rem); }
+
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+}
+
+ul, ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem; /* Standard indentation */
+}
+li {
+  margin-bottom: 0.5rem;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-left: 4px solid var(--accent-blue);
+  background-color: var(--surface-light);
+  font-style: italic;
+}
+blockquote p {
+  margin-bottom: 0.5rem;
+}
+blockquote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+
+/* Generic Section Styling */
+.section-padding { /* Use this class for consistent section spacing */
+  padding-block: clamp(2.5rem, 8vw, 5rem); 
+}
+.alternate-bg { /* Use this class for alternating backgrounds */
+  background-color: var(--surface-medium);
+}
+[data-theme="dark"] .alternate-bg {
+  background-color: var(--surface-medium); /* Uses dark theme's --surface-medium */
+}
+
+section .container > h1:first-child,
+section .container > h2:first-child:not(.page-section-title) { /* Avoid double styling if .page-section-title is used */
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 6vw, 3rem); /* More space after centered section titles */
+}
+
+
+/* Buttons (Global Styles) */
+.button, button.cta-button, a.cta-button { /* Generic button class */
+  display: inline-block;
+  background-color: var(--accent-blue);
+  color: var(--color-white);
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none; /* For <a> styled as button */
+}
+
+.button:hover, button.cta-button:hover, a.cta-button:hover {
+  background-color: var(--accent-blue-dark);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+.button:focus-visible, button.cta-button:focus-visible, a.cta-button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.button-secondary, button.cta-button-secondary, a.cta-button-secondary {
+  background-color: var(--accent-yellow);
+  color: var(--color-dark-blue);
+}
+
+.button-secondary:hover, button.cta-button-secondary:hover, a.cta-button-secondary:hover {
+  background-color: var(--color-white);
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+[data-theme="dark"] .button-secondary, 
+[data-theme="dark"] button.cta-button-secondary, 
+[data-theme="dark"] a.cta-button-secondary {
+  background-color: var(--accent-yellow); /* Dark theme's yellow */
+  color: var(--color-dark-blue); /* Dark theme's dark blue (which is light) */
+}
+[data-theme="dark"] .button-secondary:hover, 
+[data-theme="dark"] button.cta-button-secondary:hover, 
+[data-theme="dark"] a.cta-button-secondary:hover {
+  background-color: var(--color-dark-blue); /* Dark theme's dark blue (light) */
+  color: var(--accent-yellow); /* Dark theme's yellow */
+  border-color: var(--accent-yellow);
+}
+
+
+/* Forms (Global Styles) */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--color-background-body); /* Form input background */
+  color: var(--text-primary); /* Form input text color */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--color-ukraine-blue-rgb, 0, 87, 183), 0.25); /* Use RGB for box-shadow */
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+input[type="checkbox"], input[type="radio"] {
+  width: auto;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  accent-color: var(--accent-blue); /* Modern way to style checkbox color */
+}
+
+/* Grid System (Basic) */
+.grid {
+  display: grid;
+  gap: var(--grid-gap, 1.5rem);
+}
+.grid-cols-1 { grid-template-columns: 1fr; }
+.grid-cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+
+
+/* Card (Basic) */
+.card {
+  background-color: var(--surface-light);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transform: translateY(-3px); /* Subtle lift on hover */
+}
+.card h3 {
+  margin-top: 0;
+  color: var(--accent-blue);
+}
+[data-theme="dark"] .card h3 {
+  color: var(--accent-yellow);
+}
+
+/* Hero Section (Generic) */
+.hero-section {
+  background-color: var(--surface-medium); /* Light background for hero */
+  padding: clamp(3rem, 10vw, 6rem) 0;
+  text-align: center;
+}
+.hero-section h1 {
+  color: var(--accent-blue);
+  margin-bottom: 1rem;
+}
+.hero-section p:not(.hero-subtitle) { /* General p in hero */
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+[data-theme="dark"] .hero-section {
+  background-color: var(--surface-medium); /* Uses dark theme's --surface-medium */
+}
+[data-theme="dark"] .hero-section h1 {
+  color: var(--accent-yellow);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px; /* Slightly smaller base font on smaller screens */
+  }
+  .site-main {
+    padding-top: var(--header-height, 60px); /* Adjust if header height changes on mobile */
+  }
+  .container {
+    padding-inline: 0.75rem;
+  }
+}

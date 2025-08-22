@@ -1,0 +1,586 @@
+---
+/**
+ * About Us Page
+ * 
+ * PURPOSE:
+ * - Tell the organization's story and mission
+ * - Build trust through transparency
+ * - Showcase team and leadership
+ * - Highlight achievements and impact
+ * 
+ * FEATURES:
+ * - Mission statement and values
+ * - Founding story and timeline
+ * - Team member profiles
+ * - Organizational achievements
+ * - Financial transparency
+ * - Partner organizations
+ */
+
+import MainLayout from '../../layouts/MainLayout.astro';
+import LiveCounters from '../../components/impact/LiveCounters.astro';
+import BoardMembers from '../../components/trust/BoardMembers.astro';
+import SecurityBadges from '../../components/trust/SecurityBadges.astro';
+
+const title = 'About Safe Passage 4 Ukraine';
+const description = 'Learn about our mission to provide safe passage and essential aid to Ukrainian refugees. Discover our story, team, and commitment to transparency.';
+---
+
+<MainLayout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Our Mission: Safe Passage for Every Ukrainian</h1>
+        <p class="hero-subtitle">
+          Founded in response to the 2022 crisis, Safe Passage 4 Ukraine has become a lifeline for thousands of refugees seeking safety and hope.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">15,420+</span>
+            <span class="stat-label">People Helped</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">3,855</span>
+            <span class="stat-label">Families Relocated</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">23</span>
+            <span class="stat-label">Countries Reached</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/assets/about/hero-image.jpg" alt="Ukrainian family arriving safely at destination" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Values -->
+  <section class="mission-values">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Mission & Values</h2>
+        <p>Guided by compassion, transparency, and unwavering commitment to human dignity.</p>
+      </div>
+      
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Compassion First</h3>
+          <p>Every decision we make is guided by empathy and understanding of the refugee experience. We treat every person with dignity and respect.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Complete Transparency</h3>
+          <p>We believe donors deserve to know exactly how their contributions are used. Our financial records and impact reports are publicly available.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Rapid Response</h3>
+          <p>In crisis situations, speed saves lives. We've built systems to deploy aid and assistance within hours, not days or weeks.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Community Driven</h3>
+          <p>Our strength comes from volunteers, donors, and partners worldwide who share our commitment to helping Ukrainian refugees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="our-story">
+    <div class="container">
+      <div class="story-content">
+        <div class="story-text">
+          <h2>Our Story</h2>
+          <div class="story-timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">February 2022</div>
+              <div class="timeline-content">
+                <h4>Crisis Response</h4>
+                <p>As the conflict began, a group of humanitarian workers and volunteers recognized the urgent need for coordinated refugee assistance.</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-date">March 2022</div>
+              <div class="timeline-content">
+                <h4>Organization Founded</h4>
+                <p>Safe Passage 4 Ukraine was officially established as a 501(c)(3) nonprofit organization with a focus on rapid, transparent aid delivery.</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-date">April 2022</div>
+              <div class="timeline-content">
+                <h4>First Rescue Operations</h4>
+                <p>Our first coordinated rescue operations helped 127 families reach safety in Poland, establishing our operational framework.</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-date">2022-2024</div>
+              <div class="timeline-content">
+                <h4>Scaling Impact</h4>
+                <p>Expanded operations to 23 countries, developed partnerships with major airlines for miles donations, and helped over 15,000 refugees.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="story-image">
+          <img src="/assets/about/founding-story.jpg" alt="Early rescue operations in 2022" loading="lazy" />
+          <div class="image-caption">
+            <p>Our first rescue operation in March 2022, helping families cross the Polish border safely.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Team -->
+  <BoardMembers />
+
+  <!-- Impact Numbers -->
+  <LiveCounters showTitle={true} compact={false} />
+
+  <!-- Transparency & Accountability -->
+  <section class="transparency">
+    <div class="container">
+      <div class="section-header">
+        <h2>Transparency & Accountability</h2>
+        <p>We believe in complete openness about our operations, finances, and impact.</p>
+      </div>
+      
+      <div class="transparency-grid">
+        <div class="transparency-card">
+          <h3>📊 Financial Reports</h3>
+          <p>Detailed quarterly and annual financial reports showing exactly how donations are used.</p>
+          <ul>
+            <li>87% of funds go directly to refugee assistance</li>
+            <li>8% for operational costs</li>
+            <li>5% for fundraising and awareness</li>
+          </ul>
+          <a href="/transparency/annual-reports" class="transparency-link">View Financial Reports</a>
+        </div>
+        
+        <div class="transparency-card">
+          <h3>🎯 Impact Tracking</h3>
+          <p>Real-time tracking of our impact with detailed metrics and success stories.</p>
+          <ul>
+            <li>Live dashboard of people helped</li>
+            <li>Individual family success stories</li>
+            <li>Geographic impact mapping</li>
+          </ul>
+          <a href="/impact" class="transparency-link">View Impact Dashboard</a>
+        </div>
+        
+        <div class="transparency-card">
+          <h3>🔍 External Audits</h3>
+          <p>Regular third-party audits and charity rating evaluations ensure accountability.</p>
+          <ul>
+            <li>Annual independent financial audits</li>
+            <li>Charity Navigator evaluation</li>
+            <li>GuideStar Platinum Seal</li>
+          </ul>
+          <a href="/transparency" class="transparency-link">View Certifications</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security & Trust Badges -->
+  <SecurityBadges />
+
+  <!-- Call to Action -->
+  <section class="about-cta">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Join Our Mission</h2>
+        <p>Whether through donations, volunteering, or spreading awareness, you can help Ukrainian refugees find safety and hope.</p>
+        <div class="cta-buttons">
+          <a href="/donate" class="cta-button primary">Make a Donation</a>
+          <a href="/volunteer" class="cta-button secondary">Volunteer With Us</a>
+          <a href="/get-involved" class="cta-button secondary">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Hero Section */
+  .about-hero {
+    padding: 6rem 0 4rem;
+    background: linear-gradient(135deg, var(--color-ukraine-blue) 0%, var(--color-digital-blue) 100%);
+    color: white;
+  }
+
+  .about-hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .hero-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Mission & Values */
+  .mission-values {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1rem;
+  }
+
+  .section-header p {
+    font-size: 1.2rem;
+    color: var(--color-dark-gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .value-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 12px;
+    background: var(--color-light-gray);
+    transition: transform 0.3s ease;
+  }
+
+  .value-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .value-icon {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1rem;
+  }
+
+  .value-card h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .value-card p {
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+  }
+
+  /* Our Story */
+  .our-story {
+    padding: 6rem 0;
+    background: var(--color-light-gray);
+  }
+
+  .story-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .story-text h2 {
+    font-size: 2.5rem;
+    color: var(--color-ukraine-blue);
+    margin-bottom: 2rem;
+  }
+
+  .story-timeline {
+    position: relative;
+  }
+
+  .story-timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-ukraine-blue);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 60px;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    background: var(--color-ukraine-yellow);
+    border-radius: 50%;
+    border: 3px solid var(--color-ukraine-blue);
+  }
+
+  .timeline-date {
+    font-weight: 700;
+    color: var(--color-ukraine-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-content h4 {
+    color: var(--color-dark-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-content p {
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+  }
+
+  .story-image {
+    position: relative;
+  }
+
+  .story-image img {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .image-caption {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 1rem;
+    border-radius: 0 0 12px 12px;
+    margin-top: -4px;
+  }
+
+  .image-caption p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  /* Transparency */
+  .transparency {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .transparency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .transparency-card {
+    background: var(--color-light-gray);
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--color-ukraine-yellow);
+  }
+
+  .transparency-card h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .transparency-card p {
+    color: var(--color-dark-gray);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .transparency-card ul {
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+  }
+
+  .transparency-card li {
+    color: var(--color-dark-gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .transparency-link {
+    background: var(--color-ukraine-blue);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+  }
+
+  .transparency-link:hover {
+    background: var(--color-dark-blue);
+  }
+
+  /* Call to Action */
+  .about-cta {
+    padding: 4rem 0;
+    background: var(--color-ukraine-blue);
+    color: white;
+    text-align: center;
+  }
+
+  .cta-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .cta-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-button {
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .cta-button.primary {
+    background: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+  }
+
+  .cta-button.secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .cta-button.primary:hover {
+    background: white;
+  }
+
+  .cta-button.secondary:hover {
+    background: white;
+    color: var(--color-ukraine-blue);
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .about-hero .container {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .hero-content h1 {
+      font-size: 2rem;
+    }
+    
+    .hero-stats {
+      justify-content: center;
+    }
+    
+    .story-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .values-grid,
+    .transparency-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

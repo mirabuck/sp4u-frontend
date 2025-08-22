@@ -1,0 +1,148 @@
+---
+import Header from '../components/shared/layout/Header.astro';
+import Footer from '../components/shared/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string; // Optional: for specific OG image per page
+  disableIndexing?: boolean; // Optional: to add noindex, nofollow
+}
+
+const { 
+  title, 
+  description, 
+  ogImage,
+  disableIndexing = false
+} = Astro.props;
+
+// Ensure these images exist in your `public` directory
+const siteDefaultOgImage = "/assets/brand/sp4u-logo-primary.png";
+const finalOgImage = ogImage || siteDefaultOgImage;
+const favicon = "/favicon.ico"; // e.g., public/favicon.ico
+
+const siteName = "Safe Passage 4 Ukraine";
+const fullTitle = `${title} | ${siteName}`;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    
+    {/* SEO and Meta Tags */}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}/>
+    {disableIndexing && <meta name="robots" content="noindex, nofollow" />}
+
+    {/* Open Graph / Facebook */}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={Astro.site ? new URL(finalOgImage, Astro.site).href : finalOgImage} />
+    <meta property="og:site_name" content={siteName} />
+
+    {/* Twitter Card */}
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url.href} />
+    <meta property="twitter:title" content={fullTitle} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={Astro.site ? new URL(finalOgImage, Astro.site).href : finalOgImage} />
+    {/* <meta name="twitter:site" content="@YourTwitterHandle"> Optional */}
+    {/* <meta name="twitter:creator" content="@YourTwitterHandle"> Optional */}
+
+    {/* Favicon and Icons */}
+    <link rel="icon" href={favicon} type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/> {/* Create a 180x180px icon */}
+    <link rel="manifest" href="/site.webmanifest"/> {/* For PWA capabilities */}
+
+    {/* Fonts */}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,300;1,400;1,500;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    {/* Example for another font like Dancing Script for --font-cursive */}
+    {/* <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet"> */}
+    
+    {/* Styles */}
+    <link rel="stylesheet" href="/styles/global.css"/>
+
+    {/* Analytics */}
+    <script async defer data-domain="safepassage4ukraine.org" src="https://plausible.io/js/plausible.js"></script>
+
+    {/* Content Security Policy (CSP) - Adjust as needed based on all third-party scripts and resources */}
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; 
+                   script-src 'self' 'unsafe-inline' https://plausible.io https://js.stripe.com https://*.stripe.com; 
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+                   font-src 'self' https://fonts.gstatic.com; 
+                   img-src 'self' data: https://*.stripe.com https://q.stripe.com; 
+                   connect-src 'self' https://api.stripe.com https://plausible.io https://*.stripe.com; 
+                   frame-src 'self' https://js.stripe.com https://hooks.stripe.com;
+                   object-src 'none';
+                   base-uri 'self';"
+    />
+    
+    {/* Theme Toggle Script - Placed in head to prevent FOUC (Flash of Unstyled Content) */}
+    <script is:inline>
+      const THEME_KEY = 'theme-preference';
+      const getThemePreference = () => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem(THEME_KEY)) {
+          return localStorage.getItem(THEME_KEY);
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      };
+      const initialTheme = getThemePreference();
+      // Set theme on <html> for broader CSS targeting and to avoid FOUC on body
+      document.documentElement.setAttribute('data-theme', initialTheme); 
+      // Also set on body if some styles specifically target body[data-theme]
+      // document.body.setAttribute('data-theme', initialTheme); // Less common now, usually html is preferred
+
+      // Add class to prevent transitions during initial load
+      document.documentElement.classList.add('no-transitions');
+    </script>
+  </head>
+  <body> {/* data-theme might be redundant if set on <html>, but harmless */}
+    <a id="skip-link" href="#main-content">Skip to main content</a>
+    <button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+      🌓
+    </button>
+    <div class="site-wrapper">
+      <Header/>
+      <main id="main-content" tabindex="-1" class="site-main">
+        <slot/>
+      </main>
+      <Footer/>
+    </div>
+
+    <script is:inline>
+      // This script runs after the DOM is ready
+      document.addEventListener('DOMContentLoaded', () => {
+        // Ensure theme attribute is set on html (if not already by head script)
+        if (!document.documentElement.hasAttribute('data-theme')) {
+            document.documentElement.setAttribute('data-theme', getThemePreference());
+        }
+        
+        const themeToggleButton = document.querySelector('.theme-toggle');
+        if (themeToggleButton) {
+          themeToggleButton.setAttribute('aria-pressed', String(document.documentElement.getAttribute('data-theme') === 'dark'));
+          
+          themeToggleButton.addEventListener('click', () => {
+            document.documentElement.classList.remove('no-transitions'); // Enable transitions for user toggle
+            const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            themeToggleButton.setAttribute('aria-pressed', String(newTheme === 'dark'));
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(THEME_KEY, newTheme);
+            }
+          });
+        }
+
+        // Remove no-transitions class after a short delay to allow initial rendering
+        setTimeout(() => {
+          document.documentElement.classList.remove('no-transitions');
+        }, 100); // Adjust delay if needed
+      });
+    </script>
+  </body>
+</html>

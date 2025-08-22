@@ -1,0 +1,329 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import DonationBanner from '../../components/donation/DonationBanner.astro';
+---
+
+<MainLayout 
+  title="Frontline Heroes Fund - Safe Passage 4 Ukraine"
+  description="Supporting medical workers, first responders, and volunteers operating in high-risk areas in Ukraine."
+>
+  <main class="program-page">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Frontline Heroes Fund</h1>
+          <p class="hero-subtitle">
+            Supporting medical workers, first responders, and volunteers operating in high-risk areas.
+          </p>
+          <div class="impact-stats">
+            <div class="stat">
+              <span class="stat-number">500+</span>
+              <span class="stat-label">Heroes Supported</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">25</span>
+              <span class="stat-label">Medical Facilities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="program-details">
+      <div class="container">
+        <div class="details-grid">
+          <div class="details-content">
+            <h2>Supporting Those Who Risk Everything</h2>
+            <p>
+              The Frontline Heroes Fund provides critical support to the brave individuals working on the 
+              frontlines of the humanitarian response. These heroes risk their lives daily to save others 
+              and deserve our unwavering support.
+            </p>
+            
+            <h3>Who We Support</h3>
+            <div class="hero-types">
+              <div class="hero-type">
+                <h4>🏥 Medical Professionals</h4>
+                <p>Doctors, nurses, and paramedics treating the wounded in conflict zones</p>
+              </div>
+              <div class="hero-type">
+                <h4>🚑 First Responders</h4>
+                <p>Emergency personnel conducting evacuations and rescue operations</p>
+              </div>
+              <div class="hero-type">
+                <h4>🤝 Volunteers</h4>
+                <p>Brave civilians delivering aid and assistance in dangerous areas</p>
+              </div>
+              <div class="hero-type">
+                <h4>🛡️ Mental Health Workers</h4>
+                <p>Counselors and therapists providing trauma support</p>
+              </div>
+            </div>
+
+            <h3>What We Provide</h3>
+            <ul class="services-list">
+              <li>
+                <strong>Medical Supplies</strong> - Essential equipment, medications, and protective gear
+              </li>
+              <li>
+                <strong>Safety Equipment</strong> - Body armor, helmets, and communication devices
+              </li>
+              <li>
+                <strong>Mental Health Support</strong> - Counseling and psychological care for heroes
+              </li>
+              <li>
+                <strong>Financial Assistance</strong> - Emergency funds for heroes and their families
+              </li>
+              <li>
+                <strong>Training & Resources</strong> - Specialized training for high-risk operations
+              </li>
+            </ul>
+
+            <div class="testimonial">
+              <blockquote>
+                "Thanks to Safe Passage 4 Ukraine, we received the medical supplies we desperately needed. 
+                Their support allows us to continue saving lives even in the most dangerous conditions."
+              </blockquote>
+              <cite>- Dr. Oksana, Emergency Physician in Kharkiv</cite>
+            </div>
+          </div>
+          
+          <div class="donation-sidebar">
+            <DonationBanner />
+            
+            <div class="impact-box">
+              <h3>Your Impact</h3>
+              <div class="impact-item">
+                <span class="amount">$75</span>
+                <span class="description">Provides protective gear for one frontline worker</span>
+              </div>
+              <div class="impact-item">
+                <span class="amount">$200</span>
+                <span class="description">Supplies a medical kit for emergency responders</span>
+              </div>
+              <div class="impact-item">
+                <span class="amount">$500</span>
+                <span class="description">Funds mental health support for 10 heroes</span>
+              </div>
+            </div>
+
+            <div class="urgent-needs">
+              <h3>🚨 Urgent Needs</h3>
+              <ul>
+                <li>Medical ventilators</li>
+                <li>Trauma surgery kits</li>
+                <li>Communication equipment</li>
+                <li>Ambulance fuel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>
+
+<style>
+  .program-page {
+    padding-top: var(--header-height, 70px);
+  }
+
+  .hero-section {
+    background: linear-gradient(135deg, var(--color-dark-blue) 0%, var(--color-ukraine-blue) 100%);
+    color: white;
+    padding: 4rem 0;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  .impact-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .program-details {
+    padding: 4rem 0;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+  }
+
+  .details-content h2,
+  .details-content h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .hero-type {
+    background-color: var(--color-light-gray);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-top: 4px solid var(--color-ukraine-blue);
+  }
+
+  .hero-type h4 {
+    color: var(--color-dark-blue);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .services-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+  }
+
+  .services-list li {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: var(--color-light-gray);
+    border-radius: 8px;
+    border-left: 4px solid var(--color-ukraine-blue);
+  }
+
+  .testimonial {
+    background: linear-gradient(135deg, var(--color-ukraine-yellow) 0%, #F0CCFF 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+  }
+
+  .testimonial blockquote {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--color-dark-blue);
+  }
+
+  .testimonial cite {
+    font-weight: 600;
+    color: var(--color-dark-blue);
+  }
+
+  .donation-sidebar {
+    position: sticky;
+    top: calc(var(--header-height, 70px) + 2rem);
+  }
+
+  .impact-box,
+  .urgent-needs {
+    background-color: var(--color-light-gray);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+  }
+
+  .impact-box h3,
+  .urgent-needs h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .impact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    border-left: 4px solid var(--color-ukraine-yellow);
+  }
+
+  .amount {
+    font-weight: 700;
+    color: var(--color-ukraine-blue);
+    font-size: 1.2rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+    text-align: right;
+    max-width: 60%;
+  }
+
+  .urgent-needs ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .urgent-needs li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-medium-gray);
+    color: var(--color-dark-blue);
+  }
+
+  .urgent-needs li:last-child {
+    border-bottom: none;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .details-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .hero-content h1 {
+      font-size: 2rem;
+    }
+    
+    .impact-stats {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .hero-types {
+      grid-template-columns: 1fr;
+    }
+    
+    .donation-sidebar {
+      position: static;
+    }
+  }
+</style>

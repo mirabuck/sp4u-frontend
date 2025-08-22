@@ -1,0 +1,154 @@
+/* Enhanced Border Tokens - Safe Passage 4 Ukraine Design System */
+:root {
+  /* Border Radius */
+  --border-radius-none: 0;
+  --border-radius-xs: 2px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 12px;
+  --border-radius-2xl: 16px;
+  --border-radius-3xl: 24px;
+  --border-radius-full: 9999px;
+
+  /* Border Width */
+  --border-width-0: 0;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+  --border-width-8: 8px;
+
+  /* Border Style */
+  --border-style-solid: solid;
+  --border-style-dashed: dashed;
+  --border-style-dotted: dotted;
+  --border-style-none: none;
+
+  /* Component-Specific Border Radius */
+  --border-radius-button: var(--border-radius-lg);
+  --border-radius-input: var(--border-radius-md);
+  --border-radius-card: var(--border-radius-xl);
+  --border-radius-modal: var(--border-radius-2xl);
+  --border-radius-badge: var(--border-radius-full);
+  --border-radius-avatar: var(--border-radius-full);
+  --border-radius-image: var(--border-radius-lg);
+
+  /* Component-Specific Border Width */
+  --border-width-button: var(--border-width-2);
+  --border-width-input: var(--border-width-2);
+  --border-width-card: var(--border-width-1);
+  --border-width-modal: var(--border-width-0);
+  --border-width-badge: var(--border-width-1);
+  --border-width-avatar: var(--border-width-2);
+
+  /* Transition Properties */
+  --transition-duration-fast: 150ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 300ms;
+  --transition-timing: ease-in-out;
+
+  /* Common Transitions */
+  --transition-colors: color var(--transition-duration-normal) var(--transition-timing),
+                      background-color var(--transition-duration-normal) var(--transition-timing),
+                      border-color var(--transition-duration-normal) var(--transition-timing);
+  
+  --transition-shadow: box-shadow var(--transition-duration-normal) var(--transition-timing);
+  
+  --transition-transform: transform var(--transition-duration-normal) var(--transition-timing);
+  
+  --transition-all: all var(--transition-duration-normal) var(--transition-timing);
+
+  /* Component-Specific Transitions */
+  --transition-button: var(--transition-colors), var(--transition-shadow), var(--transition-transform);
+  --transition-input: var(--transition-colors), var(--transition-shadow);
+  --transition-card: var(--transition-shadow), var(--transition-transform);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration-fast: 0ms;
+    --transition-duration-normal: 0ms;
+    --transition-duration-slow: 0ms;
+    --transition-colors: none;
+    --transition-shadow: none;
+    --transition-transform: none;
+    --transition-all: none;
+    --transition-button: none;
+    --transition-input: none;
+    --transition-card: none;
+  }
+}
+
+/* Utility Classes for Borders */
+.border-0 { border-width: var(--border-width-0); }
+.border-1 { border-width: var(--border-width-1); }
+.border-2 { border-width: var(--border-width-2); }
+.border-4 { border-width: var(--border-width-4); }
+.border-8 { border-width: var(--border-width-8); }
+
+.border-t-0 { border-top-width: var(--border-width-0); }
+.border-t-1 { border-top-width: var(--border-width-1); }
+.border-t-2 { border-top-width: var(--border-width-2); }
+
+.border-r-0 { border-right-width: var(--border-width-0); }
+.border-r-1 { border-right-width: var(--border-width-1); }
+.border-r-2 { border-right-width: var(--border-width-2); }
+
+.border-b-0 { border-bottom-width: var(--border-width-0); }
+.border-b-1 { border-bottom-width: var(--border-width-1); }
+.border-b-2 { border-bottom-width: var(--border-width-2); }
+
+.border-l-0 { border-left-width: var(--border-width-0); }
+.border-l-1 { border-left-width: var(--border-width-1); }
+.border-l-2 { border-left-width: var(--border-width-2); }
+
+.border-solid { border-style: var(--border-style-solid); }
+.border-dashed { border-style: var(--border-style-dashed); }
+.border-dotted { border-style: var(--border-style-dotted); }
+.border-none { border-style: var(--border-style-none); }
+
+.rounded-none { border-radius: var(--border-radius-none); }
+.rounded-xs { border-radius: var(--border-radius-xs); }
+.rounded-sm { border-radius: var(--border-radius-sm); }
+.rounded-md { border-radius: var(--border-radius-md); }
+.rounded-lg { border-radius: var(--border-radius-lg); }
+.rounded-xl { border-radius: var(--border-radius-xl); }
+.rounded-2xl { border-radius: var(--border-radius-2xl); }
+.rounded-3xl { border-radius: var(--border-radius-3xl); }
+.rounded-full { border-radius: var(--border-radius-full); }
+
+.rounded-t-none { border-top-left-radius: var(--border-radius-none); border-top-right-radius: var(--border-radius-none); }
+.rounded-t-sm { border-top-left-radius: var(--border-radius-sm); border-top-right-radius: var(--border-radius-sm); }
+.rounded-t-md { border-top-left-radius: var(--border-radius-md); border-top-right-radius: var(--border-radius-md); }
+.rounded-t-lg { border-top-left-radius: var(--border-radius-lg); border-top-right-radius: var(--border-radius-lg); }
+
+.rounded-b-none { border-bottom-left-radius: var(--border-radius-none); border-bottom-right-radius: var(--border-radius-none); }
+.rounded-b-sm { border-bottom-left-radius: var(--border-radius-sm); border-bottom-right-radius: var(--border-radius-sm); }
+.rounded-b-md { border-bottom-left-radius: var(--border-radius-md); border-bottom-right-radius: var(--border-radius-md); }
+.rounded-b-lg { border-bottom-left-radius: var(--border-radius-lg); border-bottom-right-radius: var(--border-radius-lg); }
+
+/* Border Color Utilities */
+.border-ukraine-blue { border-color: var(--color-ukraine-blue); }
+.border-ukraine-yellow { border-color: var(--color-ukraine-yellow); }
+.border-dark-blue { border-color: var(--color-dark-blue); }
+.border-light-gray { border-color: var(--color-light-gray); }
+.border-medium-gray { border-color: var(--color-medium-gray); }
+.border-dark-gray { border-color: var(--color-dark-gray); }
+.border-success { border-color: var(--color-success); }
+.border-warning { border-color: var(--color-warning); }
+.border-error { border-color: var(--color-error); }
+.border-info { border-color: var(--color-info); }
+
+/* Transition Utilities */
+.transition-none { transition: none; }
+.transition-all { transition: var(--transition-all); }
+.transition-colors { transition: var(--transition-colors); }
+.transition-shadow { transition: var(--transition-shadow); }
+.transition-transform { transition: var(--transition-transform); }
+
+.duration-fast { transition-duration: var(--transition-duration-fast); }
+.duration-normal { transition-duration: var(--transition-duration-normal); }
+.duration-slow { transition-duration: var(--transition-duration-slow); }
+
+.ease-in-out { transition-timing-function: var(--transition-timing); }

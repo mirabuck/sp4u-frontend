@@ -1,0 +1,917 @@
+---
+/**
+ * Impact Page
+ * 
+ * PURPOSE:
+ * - Showcase organizational impact and achievements
+ * - Provide transparent reporting of results
+ * - Build donor confidence through data
+ * - Tell success stories and case studies
+ * 
+ * FEATURES:
+ * - Real-time impact statistics
+ * - Interactive impact map
+ * - Success stories and case studies
+ * - Financial transparency
+ * - Program effectiveness metrics
+ * - Geographic reach visualization
+ */
+
+import MainLayout from '../../layouts/MainLayout.astro';
+import LiveCounters from '../../components/impact/LiveCounters.astro';
+import InteractiveMap from '../../components/impact/InteractiveMap.astro';
+import ProgressBars from '../../components/impact/ProgressBars.astro';
+import SuccessStories from '../../components/trust/SuccessStories.astro';
+
+const title = 'Our Impact - Safe Passage 4 Ukraine';
+const description = 'See the real-time impact of Safe Passage 4 Ukraine. Transparent reporting on refugees helped, funds deployed, and lives changed.';
+---
+
+<MainLayout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="impact-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Measuring What Matters</h1>
+        <p class="hero-subtitle">
+          Every donation, every volunteer hour, every mile donated creates measurable impact. 
+          See exactly how your support transforms lives and provides hope to Ukrainian refugees.
+        </p>
+        <div class="hero-highlights">
+          <div class="highlight">
+            <span class="highlight-number">$2.8M+</span>
+            <span class="highlight-label">Deployed to Date</span>
+          </div>
+          <div class="highlight">
+            <span class="highlight-number">87%</span>
+            <span class="highlight-label">Direct Aid Ratio</span>
+          </div>
+          <div class="highlight">
+            <span class="highlight-number">48hrs</span>
+            <span class="highlight-label">Average Response Time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Impact Counters -->
+  <LiveCounters showTitle={true} compact={false} autoUpdate={true} />
+
+  <!-- Impact Categories -->
+  <section class="impact-categories">
+    <div class="container">
+      <div class="section-header">
+        <h2>Impact by Category</h2>
+        <p>Breaking down our impact across key areas of refugee assistance.</p>
+      </div>
+      
+      <div class="categories-grid">
+        <div class="category-card">
+          <div class="category-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+              <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Safe Passage & Transportation</h3>
+          <div class="category-stats">
+            <div class="stat">
+              <span class="stat-number">3,855</span>
+              <span class="stat-label">Families Relocated</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">487</span>
+              <span class="stat-label">Flights Coordinated</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">23</span>
+              <span class="stat-label">Destination Countries</span>
+            </div>
+          </div>
+          <p>Coordinating safe transportation from conflict zones to secure destinations worldwide.</p>
+          <div class="category-progress">
+            <div class="progress-item">
+              <span>Emergency Evacuations</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 92%"></div>
+              </div>
+              <span>92% Success Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Emergency Aid & Support</h3>
+          <div class="category-stats">
+            <div class="stat">
+              <span class="stat-number">125,000+</span>
+              <span class="stat-label">Meals Provided</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">8,500</span>
+              <span class="stat-label">Emergency Kits</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">45,000</span>
+              <span class="stat-label">Shelter Nights</span>
+            </div>
+          </div>
+          <p>Providing immediate necessities including food, shelter, medical care, and emergency supplies.</p>
+          <div class="category-progress">
+            <div class="progress-item">
+              <span>Response Time Goal</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%"></div>
+              </div>
+              <span>Under 48 Hours</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Integration & Long-term Support</h3>
+          <div class="category-stats">
+            <div class="stat">
+              <span class="stat-number">2,100</span>
+              <span class="stat-label">Job Placements</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">1,850</span>
+              <span class="stat-label">Children in School</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">950</span>
+              <span class="stat-label">Housing Secured</span>
+            </div>
+          </div>
+          <p>Supporting long-term integration including employment, education, and permanent housing.</p>
+          <div class="category-progress">
+            <div class="progress-item">
+              <span>Integration Success</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 78%"></div>
+              </div>
+              <span>78% Self-Sufficient</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geographic Impact Map -->
+  <section class="geographic-impact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Global Reach</h2>
+        <p>Our impact spans across continents, helping Ukrainian refugees find safety worldwide.</p>
+      </div>
+      
+      <InteractiveMap />
+      
+      <div class="geographic-stats">
+        <div class="geo-stat">
+          <h4>🇪🇺 Europe</h4>
+          <p>12,500 refugees assisted across 15 countries</p>
+          <div class="top-destinations">
+            <span>Poland (4,200)</span>
+            <span>Germany (2,800)</span>
+            <span>Romania (1,900)</span>
+          </div>
+        </div>
+        
+        <div class="geo-stat">
+          <h4>🇺🇸 North America</h4>
+          <p>2,100 refugees resettled in US and Canada</p>
+          <div class="top-destinations">
+            <span>United States (1,650)</span>
+            <span>Canada (450)</span>
+          </div>
+        </div>
+        
+        <div class="geo-stat">
+          <h4>🌍 Other Regions</h4>
+          <p>820 refugees assisted in Australia, UK, and other countries</p>
+          <div class="top-destinations">
+            <span>United Kingdom (380)</span>
+            <span>Australia (240)</span>
+            <span>Other (200)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Financial Transparency -->
+  <section class="financial-transparency">
+    <div class="container">
+      <div class="section-header">
+        <h2>Financial Transparency</h2>
+        <p>See exactly how every dollar is used to maximize impact for Ukrainian refugees.</p>
+      </div>
+      
+      <div class="financial-grid">
+        <div class="financial-chart">
+          <h3>Fund Allocation (2024)</h3>
+          <div class="pie-chart">
+            <div class="chart-segment direct-aid" style="--percentage: 87"></div>
+            <div class="chart-segment operations" style="--percentage: 8"></div>
+            <div class="chart-segment fundraising" style="--percentage: 5"></div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-color direct-aid"></span>
+              <span>87% Direct Aid</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color operations"></span>
+              <span>8% Operations</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color fundraising"></span>
+              <span>5% Fundraising</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="financial-details">
+          <h3>2024 Financial Summary</h3>
+          <div class="financial-items">
+            <div class="financial-item">
+              <span class="item-label">Total Revenue</span>
+              <span class="item-amount">$2,847,650</span>
+            </div>
+            <div class="financial-item">
+              <span class="item-label">Direct Aid Deployed</span>
+              <span class="item-amount">$2,477,456</span>
+            </div>
+            <div class="financial-item">
+              <span class="item-label">Operational Costs</span>
+              <span class="item-amount">$227,812</span>
+            </div>
+            <div class="financial-item">
+              <span class="item-label">Fundraising Expenses</span>
+              <span class="item-amount">$142,382</span>
+            </div>
+            <div class="financial-item total">
+              <span class="item-label">Efficiency Ratio</span>
+              <span class="item-amount">87%</span>
+            </div>
+          </div>
+          
+          <div class="financial-certifications">
+            <h4>External Validation</h4>
+            <div class="cert-badges">
+              <div class="cert-badge">
+                <img src="/assets/certifications/charity-navigator.png" alt="Charity Navigator 4-Star Rating" />
+                <span>4-Star Rating</span>
+              </div>
+              <div class="cert-badge">
+                <img src="/assets/certifications/guidestar.png" alt="GuideStar Platinum Seal" />
+                <span>Platinum Seal</span>
+              </div>
+              <div class="cert-badge">
+                <img src="/assets/certifications/bbb.png" alt="BBB Accredited Charity" />
+                <span>BBB Accredited</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Stories -->
+  <SuccessStories />
+
+  <!-- Program Effectiveness -->
+  <section class="program-effectiveness">
+    <div class="container">
+      <div class="section-header">
+        <h2>Program Effectiveness</h2>
+        <p>Measuring the long-term success of our refugee assistance programs.</p>
+      </div>
+      
+      <ProgressBars />
+      
+      <div class="effectiveness-metrics">
+        <div class="metric-card">
+          <h3>📊 Outcome Tracking</h3>
+          <div class="metric-stats">
+            <div class="metric-item">
+              <span class="metric-label">6-Month Follow-up Rate</span>
+              <span class="metric-value">94%</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Self-Sufficiency Achievement</span>
+              <span class="metric-value">78%</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Family Reunification Success</span>
+              <span class="metric-value">91%</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="metric-card">
+          <h3>⏱️ Response Metrics</h3>
+          <div class="metric-stats">
+            <div class="metric-item">
+              <span class="metric-label">Average Response Time</span>
+              <span class="metric-value">36 hours</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Emergency Cases (Under 24h)</span>
+              <span class="metric-value">89%</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Volunteer Response Rate</span>
+              <span class="metric-value">96%</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="metric-card">
+          <h3>🎯 Quality Indicators</h3>
+          <div class="metric-stats">
+            <div class="metric-item">
+              <span class="metric-label">Beneficiary Satisfaction</span>
+              <span class="metric-value">4.8/5</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Partner Organization Rating</span>
+              <span class="metric-value">4.9/5</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Donor Retention Rate</span>
+              <span class="metric-value">73%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Timeline -->
+  <section class="impact-timeline">
+    <div class="container">
+      <div class="section-header">
+        <h2>Impact Over Time</h2>
+        <p>Tracking our growth and increasing impact since our founding in 2022.</p>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Q1 2022</div>
+          <div class="timeline-content">
+            <h4>Foundation & First Operations</h4>
+            <div class="timeline-stats">
+              <span>127 families helped</span>
+              <span>$45,000 raised</span>
+              <span>3 countries</span>
+            </div>
+            <p>Established operations and conducted first rescue missions from Ukraine to Poland.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-date">Q2-Q4 2022</div>
+          <div class="timeline-content">
+            <h4>Rapid Scaling</h4>
+            <div class="timeline-stats">
+              <span>2,100 families helped</span>
+              <span>$850,000 raised</span>
+              <span>12 countries</span>
+            </div>
+            <p>Expanded operations across Europe and established partnerships with major airlines.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-date">2023</div>
+          <div class="timeline-content">
+            <h4>Global Expansion</h4>
+            <div class="timeline-stats">
+              <span>8,500 families helped</span>
+              <span>$1.8M raised</span>
+              <span>18 countries</span>
+            </div>
+            <p>Extended reach to North America and Australia, launched miles donation program.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-date">2024</div>
+          <div class="timeline-content">
+            <h4>Sustainable Impact</h4>
+            <div class="timeline-stats">
+              <span>15,420 people helped</span>
+              <span>$2.8M raised</span>
+              <span>23 countries</span>
+            </div>
+            <p>Achieved operational sustainability and launched long-term integration programs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="impact-cta">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Be Part of Our Growing Impact</h2>
+        <p>Every donation, every volunteer hour, every shared story amplifies our ability to help Ukrainian refugees. Join us in creating measurable change.</p>
+        <div class="cta-buttons">
+          <a href="/donate" class="cta-button primary">Donate Now</a>
+          <a href="/volunteer" class="cta-button secondary">Volunteer</a>
+          <a href="/transparency/annual-reports" class="cta-button secondary">View Reports</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Hero Section */
+  .impact-hero {
+    padding: 6rem 0 4rem;
+    background: linear-gradient(135deg, var(--color-ukraine-blue) 0%, var(--color-digital-blue) 100%);
+    color: white;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .highlight {
+    text-align: center;
+  }
+
+  .highlight-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .highlight-label {
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+
+  /* Impact Categories */
+  .impact-categories {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1rem;
+  }
+
+  .section-header p {
+    font-size: 1.2rem;
+    color: var(--color-dark-gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+  }
+
+  .category-card {
+    background: var(--color-light-gray);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border-left: 6px solid var(--color-ukraine-yellow);
+    transition: transform 0.3s ease;
+  }
+
+  .category-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .category-icon {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .category-card h3 {
+    color: var(--color-dark-blue);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .category-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .category-stats .stat {
+    text-align: center;
+  }
+
+  .category-stats .stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-ukraine-blue);
+  }
+
+  .category-stats .stat-label {
+    font-size: 0.8rem;
+    color: var(--color-medium-gray);
+  }
+
+  .category-card p {
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .category-progress {
+    margin-top: 1rem;
+  }
+
+  .progress-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--color-ukraine-blue);
+    transition: width 0.3s ease;
+  }
+
+  /* Geographic Impact */
+  .geographic-impact {
+    padding: 6rem 0;
+    background: var(--color-light-gray);
+  }
+
+  .geographic-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .geo-stat {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .geo-stat h4 {
+    color: var(--color-ukraine-blue);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .geo-stat p {
+    color: var(--color-dark-gray);
+    margin-bottom: 1rem;
+  }
+
+  .top-destinations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .top-destinations span {
+    background: var(--color-ukraine-blue);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+  }
+
+  /* Financial Transparency */
+  .financial-transparency {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .financial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .financial-chart {
+    text-align: center;
+  }
+
+  .financial-chart h3 {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 2rem;
+  }
+
+  .pie-chart {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--color-ukraine-blue) 0deg 313deg,
+      var(--color-ukraine-yellow) 313deg 342deg,
+      var(--color-medium-gray) 342deg 360deg
+    );
+    margin: 0 auto 2rem;
+  }
+
+  .chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+  }
+
+  .legend-color.direct-aid {
+    background: var(--color-ukraine-blue);
+  }
+
+  .legend-color.operations {
+    background: var(--color-ukraine-yellow);
+  }
+
+  .legend-color.fundraising {
+    background: var(--color-medium-gray);
+  }
+
+  .financial-details h3 {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 2rem;
+  }
+
+  .financial-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .financial-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .financial-item.total {
+    border-top: 2px solid var(--color-ukraine-blue);
+    border-bottom: none;
+    font-weight: 700;
+    color: var(--color-ukraine-blue);
+  }
+
+  .item-label {
+    color: var(--color-dark-gray);
+  }
+
+  .item-amount {
+    font-weight: 600;
+    color: var(--color-dark-blue);
+  }
+
+  .financial-certifications h4 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1rem;
+  }
+
+  .cert-badges {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .cert-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cert-badge img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .cert-badge span {
+    font-size: 0.8rem;
+    color: var(--color-medium-gray);
+  }
+
+  /* Program Effectiveness */
+  .program-effectiveness {
+    padding: 6rem 0;
+    background: var(--color-light-gray);
+  }
+
+  .effectiveness-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .metric-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--color-ukraine-yellow);
+  }
+
+  .metric-card h3 {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1.5rem;
+  }
+
+  .metric-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .metric-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .metric-label {
+    color: var(--color-dark-gray);
+    font-size: 0.9rem;
+  }
+
+  .metric-value {
+    font-weight: 700;
+    color: var(--color-ukraine-blue);
+    font-size: 1.1rem;
+  }
+
+  /* Impact Timeline */
+  .impact-timeline {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-ukraine-blue);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .timeline-item:nth-child(odd) {
+    flex-direction: row;
+  }
+
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .timeline-date {
+    background: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .timeline-content {
+    background: var(--color-light-gray);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 45%;
+    margin-top: 2rem;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-content {
+    margin-right: auto;
+  }
+
+  .timeline-item:nth-child(even) .timeline-content {
+    margin-left: auto;
+  }
+
+  .timeline-content h4 {
+    color: var(--color-ukraine-blue);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .timeline-stats span {
+    background: var(--color-ukraine-blue);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+  }
+
+  .timeline-content p {
+    color:

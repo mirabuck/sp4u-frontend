@@ -1,0 +1,243 @@
+---
+/**
+ * Donation Thank You Page
+ * 
+ * PURPOSE:
+ * - Confirm successful donation completion
+ * - Display donation impact and details
+ * - Encourage continued engagement
+ * - Provide next steps and resources
+ * 
+ * FEATURES:
+ * - Dynamic content based on donation type
+ * - Impact visualization
+ * - Social sharing integration
+ * - Email confirmation status
+ * - Engagement opportunities
+ */
+
+import MainLayout from '../../layouts/MainLayout.astro';
+import DonationConfirmation from '../../components/donation/ThankYou/DonationConfirmation.astro';
+import ImpactVisualization from '../../components/donation/ThankYou/ImpactVisualization.astro';
+import SocialShare from '../../components/donation/ThankYou/SocialShare.astro';
+
+// Get donation details from URL parameters
+const url = new URL(Astro.request.url);
+const donationType = url.searchParams.get('type') || 'money';
+const amount = parseFloat(url.searchParams.get('amount') || '0');
+const transactionId = url.searchParams.get('transaction_id');
+const donorName = url.searchParams.get('donor_name');
+const email = url.searchParams.get('email');
+
+// Page metadata
+const title = 'Thank You for Your Donation';
+const description = 'Your generous donation will directly help Ukrainian refugees find safety and hope. See the impact of your contribution.';
+---
+
+<MainLayout title={title} description={description}>
+  <div class="thank-you-page">
+    <!-- Main Confirmation Section -->
+    <DonationConfirmation 
+      donationType={donationType}
+      amount={amount}
+      transactionId={transactionId}
+      donorName={donorName}
+      email={email}
+    />
+
+    <!-- Impact Visualization -->
+    <ImpactVisualization 
+      donationType={donationType}
+      amount={amount}
+    />
+
+    <!-- Social Sharing -->
+    <SocialShare 
+      donationType={donationType}
+      amount={amount}
+    />
+
+    <!-- Additional Resources -->
+    <section class="additional-resources">
+      <div class="container">
+        <h2>Stay Connected</h2>
+        <div class="resources-grid">
+          <div class="resource-card">
+            <h3>📧 Impact Updates</h3>
+            <p>Receive monthly reports showing exactly how your donation helped refugees.</p>
+            <a href="/newsletter" class="resource-link">Subscribe to Updates</a>
+          </div>
+          
+          <div class="resource-card">
+            <h3>🤝 Volunteer Opportunities</h3>
+            <p>Use your skills to help Ukrainian refugees beyond financial contributions.</p>
+            <a href="/volunteer" class="resource-link">Explore Volunteering</a>
+          </div>
+          
+          <div class="resource-card">
+            <h3>📱 Follow Our Work</h3>
+            <p>Stay updated on our latest rescue operations and success stories.</p>
+            <a href="/impact" class="resource-link">View Impact Reports</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emergency Contact Info -->
+    <section class="emergency-info">
+      <div class="container">
+        <div class="emergency-card">
+          <h3>🚨 Know Someone Who Needs Help?</h3>
+          <p>If you know Ukrainian refugees who need immediate assistance, please contact our emergency response team.</p>
+          <div class="emergency-contacts">
+            <a href="/need-help" class="emergency-button">Get Emergency Help</a>
+            <a href="tel:+1-555-UKRAINE" class="emergency-phone">📞 Emergency Hotline</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .thank-you-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  }
+
+  .additional-resources {
+    padding: 4rem 0;
+    background: white;
+  }
+
+  .additional-resources h2 {
+    text-align: center;
+    color: var(--color-ukraine-blue);
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .resource-card {
+    background: var(--color-light-gray);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border-left: 4px solid var(--color-ukraine-yellow);
+    transition: transform 0.3s ease;
+  }
+
+  .resource-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .resource-card h3 {
+    color: var(--color-dark-blue);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .resource-card p {
+    color: var(--color-dark-gray);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .resource-link {
+    background: var(--color-ukraine-blue);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+  }
+
+  .resource-link:hover {
+    background: var(--color-dark-blue);
+  }
+
+  .emergency-info {
+    padding: 3rem 0;
+    background: var(--color-ukraine-blue);
+    color: white;
+  }
+
+  .emergency-card {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .emergency-card h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .emergency-card p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  .emergency-contacts {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .emergency-button,
+  .emergency-phone {
+    background: var(--color-ukraine-yellow);
+    color: var(--color-dark-blue);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .emergency-button:hover,
+  .emergency-phone:hover {
+    background: white;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .additional-resources {
+      padding: 2rem 0;
+    }
+    
+    .additional-resources h2 {
+      font-size: 2rem;
+    }
+    
+    .resources-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    
+    .resource-card {
+      padding: 1.5rem;
+    }
+    
+    .emergency-card h3 {
+      font-size: 1.5rem;
+    }
+    
+    .emergency-contacts {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

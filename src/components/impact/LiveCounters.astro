@@ -1,0 +1,582 @@
+---
+/**
+ * LiveCounters Component
+ * 
+ * PURPOSE:
+ * - Display real-time impact statistics
+ * - Show live donation totals and people helped
+ * - Create urgency and motivation for donations
+ * - Demonstrate organizational transparency
+ * 
+ * FEATURES TO IMPLEMENT:
+ * - Real-time counter animations
+ * - Multiple impact metrics
+ * - Auto-updating data from API
+ * - Responsive design for all devices
+ * - Accessibility for screen readers
+ * 
+ * CONSIDERATIONS:
+ * - Data accuracy and real-time updates
+ * - Performance optimization for animations
+ * - Fallback for offline/slow connections
+ * - Privacy and security of live data
+ * - Mobile performance and battery usage
+ */
+
+interface Props {
+  showTitle?: boolean; 
+  compact?: boolean;
+  autoUpdate?: boolean;
+  updateInterval?: number; // in milliseconds
+}
+
+const { 
+  showTitle = true,
+  compact = false,
+  autoUpdate = true,
+  updateInterval = 30000 // 30 seconds
+} = Astro.props;
+
+// Initial data - will be updated via API
+const initialStats = {
+  totalDonations: 2847650, // $2,847,650
+  peopleHelped: 15420,
+  familiesRelocated: 3855,
+  milesConverted: 12500000,
+  flightsEnabled: 487,
+  countriesReached: 23,
+  volunteersActive: 156,
+  partnersWorking: 34
+};
+---
+
+<section class={`live-counters ${compact ? 'compact' : ''}`} aria-label="Live impact statistics">
+  {showTitle && (
+    <div class="counters-header">
+      <h2>Real-Time Impact</h2>
+      <p>Watch our impact grow in real-time as donations help Ukrainian refugees find safety.</p>
+      <div class="live-indicator">
+        <span class="pulse-dot"></span>
+        <span class="live-text">Live Updates</span>
+      </div>
+    </div>
+  )}
+
+  <div class="counters-grid" id="counters-grid">
+    <!-- Primary Counters -->
+    <div class="counter-card primary">
+      <div class="counter-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="counter-content">
+        <span class="counter-number" data-target={initialStats.totalDonations} data-prefix="$">
+          ${initialStats.totalDonations.toLocaleString()}
+        </span>
+        <span class="counter-label">Total Donations</span>
+        <span class="counter-sublabel">Raised to date</span>
+      </div>
+    </div>
+
+    <div class="counter-card primary">
+      <div class="counter-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="counter-content">
+        <span class="counter-number" data-target={initialStats.peopleHelped}>
+          {initialStats.peopleHelped.toLocaleString()}
+        </span>
+        <span class="counter-label">People Helped</span>
+        <span class="counter-sublabel">Refugees assisted</span>
+      </div>
+    </div>
+
+    <!-- Secondary Counters -->
+    <div class="counter-card secondary">
+      <div class="counter-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="counter-content">
+        <span class="counter-number" data-target={initialStats.familiesRelocated}>
+          {initialStats.familiesRelocated.toLocaleString()}
+        </span>
+        <span class="counter-label">Families Relocated</span>
+      </div>
+    </div>
+
+    <div class="counter-card secondary">
+      <div class="counter-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2"/>
+          <polyline points="7.5,4.21 12,6.81 16.5,4.21" stroke="currentColor" stroke-width="2"/>
+          <polyline points="7.5,19.79 7.5,14.6 3,12" stroke="currentColor" stroke-width="2"/>
+          <polyline points="21,12 16.5,14.6 16.5,19.79" stroke="currentColor" stroke-width="2"/>
+          <polyline points="12,22.81 12,17" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="counter-content">
+        <span class="counter-number" data-target={initialStats.milesConverted}>
+          {(initialStats.milesConverted / 1000000).toFixed(1)}M
+        </span>
+        <span class="counter-label">Miles Converted</span>
+      </div>
+    </div>
+
+    <div class="counter-card secondary">
+      <div class="counter-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2"/>
+          <polyline points="3.27,6.96 12,12.01 20.73,6.96" stroke="currentColor" stroke-width="2"/>
+          <line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="counter-content">
+        <span class="counter-number" data-target={initialStats.flightsEnabled}>
+          {initialStats.flightsEnabled.toLocaleString()}
+        </span>
+        <span class="counter-label">Flights Enabled</span>
+      </div>
+    </div>
+
+    <!-- Tertiary Counters -->
+    {!compact && (
+      <>
+        <div class="counter-card tertiary">
+          <div class="counter-content">
+            <span class="counter-number" data-target={initialStats.countriesReached}>
+              {initialStats.countriesReached}
+            </span>
+            <span class="counter-label">Countries Reached</span>
+          </div>
+        </div>
+
+        <div class="counter-card tertiary">
+          <div class="counter-content">
+            <span class="counter-number" data-target={initialStats.volunteersActive}>
+              {initialStats.volunteersActive}
+            </span>
+            <span class="counter-label">Active Volunteers</span>
+          </div>
+        </div>
+
+        <div class="counter-card tertiary">
+          <div class="counter-content">
+            <span class="counter-number" data-target={initialStats.partnersWorking}>
+              {initialStats.partnersWorking}
+            </span>
+            <span class="counter-label">Partner Organizations</span>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+
+  <!-- Last Updated Indicator -->
+  <div class="update-indicator">
+    <span class="update-text">Last updated: </span>
+    <span class="update-time" id="last-updated">Just now</span>
+  </div>
+</section>
+
+<style>
+  .live-counters {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, var(--color-ukraine-blue) 0%, var(--color-digital-blue) 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .live-counters.compact {
+    padding: 2rem 0;
+  }
+
+  .live-counters::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/assets/decorative/pattern-overlay.svg') repeat;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .counters-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .counters-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .counters-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #4CAF50;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .counters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .compact .counters-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .counter-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .counter-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .counter-card:hover::before {
+    left: 100%;
+  }
+
+  .counter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .counter-card.primary {
+    background: rgba(253, 214, 1, 0.15);
+    border-color: var(--color-ukraine-yellow);
+  }
+
+  .counter-card.secondary {
+    padding: 1.5rem;
+  }
+
+  .counter-card.tertiary {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .compact .counter-card {
+    padding: 1.5rem;
+  }
+
+  .counter-icon {
+    margin-bottom: 1rem;
+    color: var(--color-ukraine-yellow);
+  }
+
+  .counter-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .counter-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-ukraine-yellow);
+    line-height: 1;
+    transition: all 0.3s ease;
+  }
+
+  .counter-card.secondary .counter-number {
+    font-size: 2.5rem;
+  }
+
+  .counter-card.tertiary .counter-number {
+    font-size: 2rem;
+  }
+
+  .compact .counter-number {
+    font-size: 2rem;
+  }
+
+  .counter-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .counter-sublabel {
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  .update-indicator {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .update-time {
+    font-weight: 600;
+    color: var(--color-ukraine-yellow);
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .live-counters {
+      padding: 2rem 0;
+    }
+    
+    .counters-header h2 {
+      font-size: 2rem;
+    }
+    
+    .counters-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      padding: 0 1rem;
+    }
+    
+    .counter-card {
+      padding: 1.5rem;
+    }
+    
+    .counter-number {
+      font-size: 2.5rem;
+    }
+    
+    .counter-card.secondary .counter-number,
+    .counter-card.tertiary .counter-number {
+      font-size: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .counters-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .counter-number {
+      font-size: 2rem;
+    }
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      animation: none;
+    }
+    
+    .counter-card {
+      transition: none;
+    }
+    
+    .counter-card::before {
+      display: none;
+    }
+  }
+
+  /* Dark Theme Adjustments */
+  [data-theme="dark"] .live-counters {
+    background: linear-gradient(135deg, #1a1a2e 0%, var(--color-dark-blue) 100%);
+  }
+</style>
+
+<script define:vars={{ autoUpdate, updateInterval }}>
+  // Live counter animation and updates
+  class LiveCounters {
+    constructor() {
+      this.counters = document.querySelectorAll('.counter-number');
+      this.lastUpdated = document.getElementById('last-updated');
+      this.isAnimating = false;
+      
+      this.init();
+    }
+    
+    init() {
+      // Animate counters on page load
+      this.animateCounters();
+      
+      // Set up auto-updates if enabled
+      if (autoUpdate) {
+        this.startAutoUpdate();
+      }
+      
+      // Intersection Observer for re-animation when scrolling
+      this.setupIntersectionObserver();
+    }
+    
+    animateCounters() {
+      if (this.isAnimating) return;
+      this.isAnimating = true;
+      
+      this.counters.forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        const prefix = counter.dataset.prefix || '';
+        const suffix = counter.dataset.suffix || '';
+        const duration = 2000; // 2 seconds
+        const increment = target / (duration / 16); // 60fps
+        
+        let current = 0;
+        const timer = setInterval(() => {
+          current += increment;
+          
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          
+          // Format number based on size
+          let displayValue;
+          if (target >= 1000000) {
+            displayValue = (current / 1000000).toFixed(1) + 'M';
+          } else if (target >= 1000) {
+            displayValue = Math.floor(current).toLocaleString();
+          } else {
+            displayValue = Math.floor(current);
+          }
+          
+          counter.textContent = prefix + displayValue + suffix;
+        }, 16);
+      });
+      
+      setTimeout(() => {
+        this.isAnimating = false;
+      }, 2000);
+    }
+    
+    async fetchLatestStats() {
+      try {
+        const response = await fetch('/api/live-stats');
+        if (!response.ok) throw new Error('Failed to fetch stats');
+        
+        const data = await response.json();
+        this.updateCounters(data);
+        this.updateTimestamp();
+        
+      } catch (error) {
+        console.warn('Failed to fetch live stats:', error);
+        // Continue with cached data
+      }
+    }
+    
+    updateCounters(newData) {
+      this.counters.forEach(counter => {
+        const key = counter.dataset.key;
+        if (newData[key] && newData[key] !== parseInt(counter.dataset.target)) {
+          counter.dataset.target = newData[key];
+          // Trigger animation for updated values
+          this.animateCounters();
+        }
+      });
+    }
+    
+    updateTimestamp() {
+      if (this.lastUpdated) {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString([], { 
+          hour: '2-digit', 
+          minute: '2-digit' 
+        });
+        this.lastUpdated.textContent = timeString;
+      }
+    }
+    
+    startAutoUpdate() {
+      // Initial update
+      this.updateTimestamp();
+      
+      // Set up interval for updates
+      setInterval(() => {
+        this.fetchLatestStats();
+      }, updateInterval);
+    }
+    
+    setupIntersectionObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !this.isAnimating) {
+            this.animateCounters();
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      const countersGrid = document.getElementById('counters-grid');
+      if (countersGrid) {
+        observer.observe(countersGrid);
+      }
+    }
+  }
+  
+  // Initialize when DOM is ready
+  document.addEventListener('DOMContentLoaded', () => {
+    new LiveCounters();
+  });
+  
+  // Handle visibility change to pause/resume updates
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      // Pause updates when tab is not visible
+      console.log('Pausing live updates');
+    } else {
+      // Resume updates when tab becomes visible
+      console.log('Resuming live updates');
+    }
+  });
+</script>

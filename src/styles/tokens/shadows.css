@@ -1,0 +1,127 @@
+/* Enhanced Shadow Tokens - Safe Passage 4 Ukraine Design System */
+:root {
+  /* Elevation Shadows */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  /* Brand-Specific Shadows */
+  --shadow-ukraine-blue: 0 4px 20px rgba(var(--color-ukraine-blue-rgb), 0.15);
+  --shadow-ukraine-yellow: 0 4px 20px rgba(var(--color-ukraine-yellow-rgb), 0.15);
+  --shadow-dark-blue: 0 4px 20px rgba(var(--color-dark-blue-rgb), 0.15);
+  --shadow-peace-pink: 0 4px 20px rgba(var(--color-peace-pink-rgb), 0.15);
+
+  /* Focus Shadows */
+  --shadow-focus-ukraine-blue: 0 0 0 3px rgba(var(--color-ukraine-blue-rgb), 0.1);
+  --shadow-focus-ukraine-yellow: 0 0 0 3px rgba(var(--color-ukraine-yellow-rgb), 0.1);
+  --shadow-focus-error: 0 0 0 3px rgba(var(--color-error-rgb), 0.1);
+  --shadow-focus-success: 0 0 0 3px rgba(var(--color-success-rgb), 0.1);
+  --shadow-focus-info: 0 0 0 3px rgba(var(--color-info-rgb), 0.1);
+  --shadow-focus-warning: 0 0 0 3px rgba(var(--color-warning-rgb), 0.1);
+
+  /* Component-Specific Shadows */
+  --shadow-card: var(--shadow-md);
+  --shadow-card-hover: var(--shadow-lg);
+  --shadow-button: var(--shadow-sm);
+  --shadow-button-hover: var(--shadow-md);
+  --shadow-modal: var(--shadow-2xl);
+  --shadow-dropdown: var(--shadow-lg);
+  --shadow-form: 0 4px 20px rgba(var(--color-dark-blue-rgb), 0.08);
+  --shadow-header: var(--shadow-sm);
+  --shadow-tooltip: var(--shadow-lg);
+
+  /* Inner Shadows */
+  --shadow-inner-sm: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  --shadow-inner-md: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+
+  /* Interactive Shadows */
+  --shadow-button-primary: var(--shadow-sm);
+  --shadow-button-primary-hover: 0 6px 20px rgba(var(--color-dark-blue-rgb), 0.2);
+  --shadow-button-secondary: var(--shadow-xs);
+  --shadow-button-secondary-hover: var(--shadow-sm);
+
+  /* Donation-Specific Shadows */
+  --shadow-donation-form: 0 4px 20px rgba(var(--color-dark-blue-rgb), 0.08);
+  --shadow-donation-button: 0 2px 8px rgba(var(--color-ukraine-yellow-rgb), 0.3);
+  --shadow-donation-button-hover: 0 6px 20px rgba(var(--color-dark-blue-rgb), 0.2);
+  --shadow-impact-card: 0 8px 25px rgba(var(--color-ukraine-blue-rgb), 0.1);
+
+  /* Z-Index Values */
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+}
+
+/* Dark Theme Shadow Adjustments */
+[data-theme="dark"] {
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  --shadow-form: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-donation-form: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --shadow-button-hover: var(--shadow-button);
+    --shadow-card-hover: var(--shadow-card);
+    --shadow-button-primary-hover: var(--shadow-button-primary);
+    --shadow-button-secondary-hover: var(--shadow-button-secondary);
+    --shadow-donation-button-hover: var(--shadow-donation-button);
+  }
+}
+
+/* Utility Classes for Shadows */
+.shadow-none { box-shadow: var(--shadow-none); }
+.shadow-xs { box-shadow: var(--shadow-xs); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+.shadow-2xl { box-shadow: var(--shadow-2xl); }
+
+.shadow-inner-sm { box-shadow: var(--shadow-inner-sm); }
+.shadow-inner-md { box-shadow: var(--shadow-inner-md); }
+
+.shadow-ukraine-blue { box-shadow: var(--shadow-ukraine-blue); }
+.shadow-ukraine-yellow { box-shadow: var(--shadow-ukraine-yellow); }
+.shadow-dark-blue { box-shadow: var(--shadow-dark-blue); }
+
+.shadow-card { box-shadow: var(--shadow-card); }
+.shadow-button { box-shadow: var(--shadow-button); }
+.shadow-modal { box-shadow: var(--shadow-modal); }
+.shadow-form { box-shadow: var(--shadow-form); }
+
+/* Focus Ring Utilities */
+.focus-ring-ukraine-blue:focus {
+  outline: none;
+  box-shadow: var(--shadow-focus-ukraine-blue);
+}
+
+.focus-ring-ukraine-yellow:focus {
+  outline: none;
+  box-shadow: var(--shadow-focus-ukraine-yellow);
+}
+
+.focus-ring-error:focus {
+  outline: none;
+  box-shadow: var(--shadow-focus-error);
+}
+
+.focus-ring-success:focus {
+  outline: none;
+  box-shadow: var(--shadow-focus-success);
+}

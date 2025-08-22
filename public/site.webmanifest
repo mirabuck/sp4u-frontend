@@ -1,0 +1,21 @@
+{
+  "name": "Safe Passage 4 Ukraine",
+  "short_name": "SP4U",
+  "description": "Supporting Ukrainian families with safe passage and humanitarian aid",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0057B7",
+  "icons": [
+    {
+      "src": "/assets/brand/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+// You might import a specific component for the contact form if you create one
+// import ContactFormComponent from '../components/ContactFormComponent.astro';
+---
+
+<MainLayout 
+  title="Contact Us | Safe Passage 4 Ukraine" 
+  description="Get in touch with Safe Passage 4 Ukraine. Send us your inquiries, feedback, or partnership proposals. We are here to help and collaborate.">
+  
+  <section class="hero-section contact-hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p class="hero-subtitle">We value your questions, feedback, and collaboration. Please use the form below or the provided contact details to reach out to our team.</p>
+    </div>
+  </section>
+
+  <section class="content-section section-padding">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-form-container">
+          <h2 class="page-section-title">Send Us a Message</h2>
+          <p style="text-align: center; max-width: 600px; margin-inline: auto; margin-bottom: 2rem;">
+            For general inquiries, media requests, partnership proposals, or feedback, please fill out the form below. We aim to respond within 2-3 business days.
+          </p>
+          
+          <form class="contact-form styled-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden">
+              <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+            </p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address *</label>
+                <input type="email" id="contact-email" name="email" required />
+              </div>
+              <div class="form-group full-width">
+                <label for="contact-subject">Subject *</label>
+                <input type="text" id="contact-subject" name="subject" required />
+              </div>
+              <div class="form-group full-width">
+                <label for="contact-message">Message *</label>
+                <textarea id="contact-message" name="message" rows="6" required></textarea>
+              </div>
+              <div class="form-group full-width">
+                <div data-netlify-recaptcha="true"></div>
+              </div>
+            </div>
+            <div class="form-submit-container">
+              <button type="submit" class="button cta-button">Send Message</button>
+            </div>
+            <div id="contact-form-message" class="form-message" style="margin-top: 1rem;"></div>
+          </form>
+        </div>
+
+        <div class="contact-details-container">
+          <h2 class="page-section-title">Other Ways to Reach Us</h2>
+          <div class="contact-details-card card">
+            <h3>General Inquiries</h3>
+            <p><a href="mailto:info@sp4ukraine.org">info@sp4ukraine.org</a></p>
+            
+            <h3>Media Requests</h3>
+            <p><a href="mailto:media@sp4ukraine.org">media@sp4ukraine.org</a></p>
+            
+            <h3>Donation Support</h3>
+            <p><a href="mailto:donate@sp4ukraine.org">donate@sp4ukraine.org</a></p>
+            
+            <h3>Partnerships</h3>
+            <p><a href="mailto:partnerships@sp4ukraine.org">partnerships@sp4ukraine.org</a></p>
+
+            <h3>Need Help? (Допомога)</h3>
+            <p>If you are in Ukraine or a refugee seeking assistance, please visit our <a href="/need-help">Need Help page</a> for specific instructions and application forms.</p>
+            
+            <h3>Mailing Address (USA)</h3>
+            <p>
+              Safe Passage for Ukraine Inc.<br />
+              [Your US Street Address]<br />
+              [Your US City, State, Zip Code]
+            </p>
+            <p class="small-note">(Please note: This address is for mail correspondence only. We do not accept unsolicited in-kind donations at this address without prior arrangement.)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  // This script is for client-side enhancements or if not using Netlify's default form handling.
+  // Netlify forms with `data-netlify="true"` and `netlify-honeypot` usually work without custom JS for submission.
+  const contactForm = document.querySelector(".contact-form[name='contact']");
+  if (contactForm) {
+    contactForm.addEventListener("submit", async function(e) {
+      const formMessage = document.getElementById("contact-form-message");
+      if (formMessage) { 
+          formMessage.textContent = ""; 
+          formMessage.className = 'form-message'; // Reset classes
+      }
+
+      // Basic client-side validation (optional)
+      const nameInput = contactForm.elements["name"];
+      const emailInput = contactForm.elements["email"];
+      const subjectInput = contactForm.elements["subject"];
+      const messageInput = contactForm.elements["message"];
+
+      let isValid = true;
+      let errorMessageText = "Please fill out all required fields: ";
+      const missingFields = [];
+
+      if (!nameInput.value) { isValid = false; missingFields.push("Full Name"); }
+      if (!emailInput.value) { isValid = false; missingFields.push("Email Address"); }
+      if (!subjectInput.value) { isValid = false; missingFields.push("Subject"); }
+      if (!messageInput.value) { isValid = false; missingFields.push("Message"); }
+      
+      if (!isValid) {
+        if (formMessage) {
+          formMessage.textContent = errorMessageText + missingFields.join(', ') + ".";
+          formMessage.classList.add('error');
+        }
+        e.preventDefault(); // Prevent submission
+        return;
+      }
+      
+      // If you want to show a submitting message even with Netlify's default handling:
+      if (formMessage) {
+          formMessage.textContent = "Sending your message...";
+          formMessage.classList.add('submitting');
+      }
+      // Netlify will handle the actual submission and redirect to a success page or show its own message.
+      // If you wanted full AJAX without page reload, you'd uncomment and adapt the fetch logic from previous examples.
+    });
+  }
+</script>
+
+<style>
+  .contact-hero h1 { 
+    color: var(--accent-blue); 
+  }
+  [data-theme="dark"] .contact-hero h1 { 
+    color: var(--accent-yellow); 
+  }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    max-width: 800px;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+  }
+  .page-section-title { 
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 2.5rem; /* Increased gap */
+  }
+
+  @media (min-width: 992px) { /* lg breakpoint or similar */
+    .contact-grid {
+      grid-template-columns: 2fr 1fr; /* Form takes more space */
+      align-items: flex-start; /* Align items to the top */
+    }
+  }
+  
+  .styled-form {
+    background-color: var(--surface-light);
+    padding: clamp(1.5rem, 4vw, 2.5rem); 
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    /* max-width: 700px; /* Max width handled by grid column */
+    /* margin: 0 auto; /* Centering handled by grid column */
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1.25rem; 
+  }
+  /* Two columns for name and email on wider screens if desired, but single column is also fine */
+  /* @media (min-width: 576px) { 
+    .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1; 
+    }
+  } */
+   .form-group.full-width { /* Ensure this class is used for subject and message if single column always */
+      /* No specific grid-column needed if parent .form-grid is single column */
+    }
+
+  .form-submit-container {
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .form-message { 
+    text-align: center;
+    padding: 0.75rem; 
+    border-radius: 4px;
+    font-size: 0.95em; 
+    margin-top: 1rem; 
+    border: 1px solid transparent; 
+  }
+  .form-message.success { 
+    background-color: #d1e7dd; 
+    color: #0f5132;
+    border-color: #badbcc;
+  }
+  .form-message.error { 
+    background-color: #f8d7da;
+    color: #842029;
+    border-color: #f5c2c7;
+  }
+  .form-message.submitting {
+    background-color: #e2e3e5;
+    color: #383d41;
+    border-color: #d6d8db;
+  }
+  .hidden { 
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px 1px 1px 1px); 
+    clip: rect(1px, 1px, 1px, 1px);
+  }
+
+  .contact-details-container {
+    /* Styles for the right column with contact info */
+  }
+  .contact-details-card {
+    padding: 2rem; /* More padding for the card */
+  }
+  .contact-details-card h3 {
+    font-size: 1.3rem;
+    color: var(--accent-blue);
+    margin-top: 1.5rem; /* Space between sections */
+    margin-bottom: 0.5rem;
+  }
+  .contact-details-card h3:first-of-type {
+    margin-top: 0;
+  }
+  [data-theme="dark"] .contact-details-card h3 {
+    color: var(--accent-yellow);
+  }
+  .contact-details-card p {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .contact-details-card p a {
+    font-weight: 500; /* Make email links slightly bolder */
+  }
+  .small-note {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    opacity: 0.8;
+    margin-top: 1rem;
+  }
+</style>

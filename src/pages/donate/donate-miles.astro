@@ -1,0 +1,65 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+// Import any necessary components or data here for donate-miles
+---
+
+<MainLayout 
+  title="donate miles | Safe Passage 4 Ukraine" 
+  description="Information regarding donate miles for Safe Passage 4 Ukraine.">
+  
+  <section class="hero-section donate-miles-hero">
+    <div class="container">
+      <h1>donate miles</h1>
+      <p class="hero-subtitle">Information and resources related to donate miles.</p>
+    </div>
+  </section>
+
+  <section class="content-section section-padding">
+    <div class="container">
+      <h2 class="page-section-title">donate miles Details</h2>
+      
+      <div class="placeholder-content" style="margin-top: 0;">
+        <p>
+          This page (donate-miles.astro) is a placeholder. 
+          Please replace or augment this section with the actual content for "donate miles".
+        </p>
+        <p>Explain how users can donate airline miles, hotel points, or credit card points. Provide contact information or a link to a dedicated form/service if you use one (e.g., Miles4Migrants or a direct contact).</p>
+      </div>
+
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .donate-miles-hero h1 { 
+    color: var(--accent-blue); 
+    text-align: center; 
+  }
+  [data-theme="dark"] .donate-miles-hero h1 { 
+    color: var(--accent-yellow); 
+  }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    max-width: 800px;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+    text-align: center; 
+  }
+  .page-section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  /* Add any page-specific styles for donate-miles here if needed, 
+     otherwise, general styles from global.css will apply.
+     The .styled-form and related form styles are now only in contact/feedback templates.
+  */
+  .placeholder-content p {
+    margin-bottom: 1em;
+  }
+  .placeholder-content code {
+    background-color: var(--surface-medium);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: var(--font-monospace);
+  }
+</style>

@@ -1,0 +1,168 @@
+/* Enhanced Color Tokens - Safe Passage 4 Ukraine Design System */
+:root {
+  /* Primary Brand Colors */
+  --color-ukraine-blue: #0057B7;
+  --color-ukraine-blue-rgb: 0, 87, 183;
+  --color-ukraine-yellow: #FFD700;
+  --color-ukraine-yellow-rgb: 253, 214, 1;
+  --color-dark-blue: #041234;
+  --color-dark-blue-rgb: 4, 18, 52;
+  --color-peace-pink: #F0CCFF;
+  --color-peace-pink-rgb: 240, 204, 255;
+  --color-digital-blue: #0B23D6;
+  --color-digital-blue-rgb: 11, 35, 214;
+
+  /* Neutral Colors */
+  --color-white: #FFFFFF;
+  --color-white-rgb: 255, 255, 255;
+  --color-light-gray: #F8F9FA;
+  --color-light-gray-rgb: 248, 249, 250;
+  --color-medium-gray: #CED4DA;
+  --color-medium-gray-rgb: 206, 212, 218;
+  --color-dark-gray: #343A40;
+  --color-dark-gray-rgb: 52, 58, 64;
+  --color-black: #000000;
+  --color-black-rgb: 0, 0, 0;
+
+  /* Semantic Colors */
+  --color-success: #28A745;
+  --color-success-rgb: 40, 167, 69;
+  --color-warning: #FFC107;
+  --color-warning-rgb: 255, 193, 7;
+  --color-error: #DC3545;
+  --color-error-rgb: 220, 53, 69;
+  --color-info: #17A2B8;
+  --color-info-rgb: 23, 162, 184;
+
+  /* Text Colors */
+  --color-text-primary: var(--color-dark-gray);
+  --color-text-secondary: #6C757D;
+  --color-text-muted: #ADB5BD;
+  --color-text-inverse: var(--color-white);
+
+  /* Background Colors */
+  --color-background-body: var(--color-white);
+  --color-background-surface: var(--color-light-gray);
+  --color-background-elevated: var(--color-white);
+  --color-background-overlay: rgba(var(--color-dark-blue-rgb), 0.8);
+
+  /* Border Colors */
+  --color-border-light: #DEE2E6;
+  --color-border-medium: var(--color-medium-gray);
+  --color-border-dark: #6C757D;
+
+  /* Component-Specific Colors */
+  --color-button-primary-bg: var(--color-ukraine-yellow);
+  --color-button-primary-text: var(--color-dark-blue);
+  --color-button-primary-hover-bg: var(--color-dark-blue);
+  --color-button-primary-hover-text: var(--color-ukraine-yellow);
+  
+  --color-button-secondary-bg: transparent;
+  --color-button-secondary-text: var(--color-ukraine-blue);
+  --color-button-secondary-border: var(--color-ukraine-blue);
+  --color-button-secondary-hover-bg: var(--color-ukraine-blue);
+  --color-button-secondary-hover-text: var(--color-white);
+
+  --color-input-bg: var(--color-white);
+  --color-input-border: var(--color-border-light);
+  --color-input-border-focus: var(--color-ukraine-blue);
+  --color-input-text: var(--color-text-primary);
+  --color-input-placeholder: var(--color-text-secondary);
+
+  /* Gradients */
+  --gradient-ukraine: linear-gradient(135deg, var(--color-dark-blue) 0%, var(--color-ukraine-blue) 100%);
+  --gradient-safe-passage: linear-gradient(135deg, var(--color-ukraine-yellow) 0%, var(--color-peace-pink) 100%);
+  --gradient-hero: linear-gradient(135deg, var(--color-ukraine-blue) 0%, var(--color-dark-blue) 100%);
+
+  /* Legacy Aliases for Backward Compatibility */
+  --safe-ukraine-blue: var(--color-ukraine-blue);
+  --safe-ukraine-yellow: var(--color-ukraine-yellow);
+  --safe-dark-blue: var(--color-dark-blue);
+  --safe-peace-pink: var(--color-peace-pink);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --surface-light: var(--color-background-surface);
+  --surface-medium: #E9ECEF;
+  --surface-dark: var(--color-dark-gray);
+  --border-light: var(--color-border-light);
+  --accent-blue: var(--color-ukraine-blue);
+  --accent-yellow: var(--color-ukraine-yellow);
+  --accent-blue-dark: #00418A;
+  --accent-pink: var(--color-peace-pink);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  /* Primary Brand Colors - Dark Theme */
+  --color-ukraine-blue: #3399FF;
+  --color-ukraine-blue-rgb: 51, 153, 255;
+  --color-ukraine-yellow: #FFEB3B;
+  --color-ukraine-yellow-rgb: 255, 235, 59;
+  --color-dark-blue: #F0F8FF;
+  --color-dark-blue-rgb: 240, 248, 255;
+  --color-peace-pink: #E91E63;
+  --color-peace-pink-rgb: 233, 30, 99;
+  --color-digital-blue: var(--color-ukraine-yellow);
+  --color-digital-blue-rgb: var(--color-ukraine-yellow-rgb);
+
+  /* Neutral Colors - Dark Theme */
+  --color-white: #0E162A;
+  --color-white-rgb: 14, 22, 42;
+  --color-light-gray: #2C3E50;
+  --color-light-gray-rgb: 44, 62, 80;
+  --color-medium-gray: #34495E;
+  --color-medium-gray-rgb: 52, 73, 94;
+  --color-dark-gray: #ECF0F1;
+  --color-dark-gray-rgb: 236, 240, 241;
+
+  /* Text Colors - Dark Theme */
+  --color-text-primary: var(--color-dark-gray);
+  --color-text-secondary: #BDC3C7;
+  --color-text-muted: #7F8C8D;
+  --color-text-inverse: var(--color-white);
+
+  /* Background Colors - Dark Theme */
+  --color-background-body: var(--color-white);
+  --color-background-surface: #1F2B38;
+  --color-background-elevated: var(--color-medium-gray);
+  --color-background-overlay: rgba(var(--color-dark-gray-rgb), 0.8);
+
+  /* Border Colors - Dark Theme */
+  --color-border-light: #4A6278;
+  --color-border-medium: var(--color-medium-gray);
+  --color-border-dark: var(--color-light-gray);
+
+  /* Component Colors - Dark Theme */
+  --color-button-primary-bg: var(--color-ukraine-yellow);
+  --color-button-primary-text: var(--color-dark-blue);
+  --color-button-primary-hover-bg: var(--color-ukraine-blue);
+  --color-button-primary-hover-text: var(--color-white);
+
+  --color-input-bg: var(--color-background-surface);
+  --color-input-border: var(--color-border-light);
+  --color-input-border-focus: var(--color-ukraine-blue);
+
+  /* Legacy Aliases - Dark Theme */
+  --surface-light: #1F2B38;
+  --surface-medium: var(--color-medium-gray);
+  --surface-dark: var(--color-dark-gray);
+  --accent-blue-dark: #007BFF;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-ukraine-blue: #003D82;
+    --color-ukraine-yellow: #E6C200;
+    --color-text-primary: #000000;
+    --color-text-secondary: #333333;
+    --color-border-light: #666666;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration: 0ms;
+  }
+}
